@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Farms</title>
+    <link rel="stylesheet" href="/css/farm.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-left">
+        <!-- Simple SVG logo for AgroCli -->
+        <a class="logo" href="#" aria-label="AgroCli Home">
+            <img src="/images/logoAgroCli.png" alt="AgroCli Logo" style="height: 48px; width: 48px;" class="form-logo">
+            <span class="brand">AgroCli</span>
+        </a>
+
+        <nav class="main-nav" role="navigation" aria-label="Main navigation">
+            <a href="/dashboard" class="nav-link active">Dashboard</a>
+            <a href="/farm" class="nav-link">Farm</a>
+            <a href="#" class="nav-link">AgroCli Bot</a>
+            <a href="#" class="nav-link">About</a>
+            <a href="#" class="nav-link">My Profile</a>
+        </nav>
+        </div>
+
+        <div class="header-right">
+        <div class="icon-btn notifications" aria-live="polite" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge">3</span>
+        </div>
+        <div class="icon-btn profile" title="My profile">
+            <i class="fa-regular fa-circle-user"></i>
+        </div>
+        </div>
+    </header>
+    <main class="container" style=" padding-top: 30px; margin-top: 15px;">
+        <section class="farm-list-card">
+            <div class="farm-list-header">
+                <h2>My Farms</h2>
+                <button class="add-farm-btn">
+                    <i class="fas fa-plus"></i> Add Farm
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Farm Type</th>
+                            <th>Land Area (acres)</th>
+                            <th>Soil Type</th>
+                            <th>Village</th>
+                            <th>District</th>
+                            <th>Pincode</th>
+                            <th>State</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="farm-table-body">
+                        <tr>
+                            <td colspan="8" style="text-align: center;">Loading farms...</td>
+                        </tr>
+                    </tbody>
+                    <div id="addFarmModal" class="modal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Add New Farm</h2>
+                                <span class="close-btn">&times;</span>
+                            </div>
+                            <form id="addFarmForm">
+                                <div class="form-group">
+                                    <label for="farmType">Farm Type</label>
+                                    <input type="text" id="farmType" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="landArea">Land Area (in acres)</label>
+                                    <input type="number" step="0.01" id="landArea" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="soilType">Soil Type</label>
+                                    <input type="text" id="soilType" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="village">Village</label>
+                                    <input type="text" id="village" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="district">District</label>
+                                    <input type="text" id="district" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pincode">Pincode</label>
+                                    <input type="text" id="pincode" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State</label>
+                                    <input type="text" id="state" required>
+                                </div>
+                                <button type="submit" class="submit-btn">Save Farm</button>
+                            </form>
+                        </div>
+                    </div>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+        <div class="footer-left">
+            <small>© <span id="year"></span> AgroCli. All rights reserved.</small>
+            <nav class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            </nav>
+        </div>
+
+        <div class="footer-right social">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        </div>
+    </footer>
+    <script>
+        // This code will run when the page content is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- API and Element References ---
+            const API_BASE_URL = 'http://localhost:8080'; // Replace with your backend URL
+            const tableBody = document.getElementById('farm-table-body');
+            const addFarmBtn = document.querySelector('.add-farm-btn');
+            const modal = document.getElementById('addFarmModal');
+            const closeModalBtn = document.querySelector('.close-btn');
+            const addFarmForm = document.getElementById('addFarmForm');
+
+            // --- Helper function to get JWT token from cookies ---
+            function getCookie(name) {
+                const value = `${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop().split(';').shift();
+            }
+
+            // --- FETCH FARMS (GET Request) ---
+            const fetchFarms = async () => {
+                console.log('Fetching farms...');
+                const token = getCookie('token');
+                // if (!token) {
+                //     // Optional: Redirect to login if no token
+                //     // window.location.href = '/login.html'; 
+                //     console.error('No token found, user might not be logged in.');
+                // }
+                // console.log('Fetching farms with token:', token);
+                try {
+                    const response = await fetch("http://localhost:8080/farms/by-farmer", {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch farms');
+                    }
+                    
+                    const farms = await response.json();
+                    displayFarms(farms);
+
+                } catch (error) {
+                    console.error('Error fetching farms:', error);
+                    tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: red;">Could not load farms.</td></tr>`;
+                }
+            };
+
+            // --- Function to display farms in the table ---
+            const displayFarms = (farms) => {
+                tableBody.innerHTML = ''; // Clear existing rows
+
+                if (farms.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center;">No farms found. Click 'Add Farm' to start.</td></tr>`;
+                    return;
+                }
+
+                farms.forEach(farm => {
+                    const row = `
+                        <tr>
+                            <td>${farm.crop_Type}</td>
+                            <td>${farm.landArea}</td>
+                            <td>${farm.soil_Type}</td>
+                            <td>${farm.village}</td>
+                            <td>${farm.district}</td>
+                            <td>${farm.pincode}</td>
+                            <td>${farm.state}</td>
+                            <td>
+                                <button class="action-btn edit-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
+                                <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.insertAdjacentHTML('beforeend', row);
+                });
+            };
+
+            // --- CREATE FARM (POST Request) ---
+            const handleAddFarm = async (event) => {
+                event.preventDefault(); // Prevent default form submission
+
+                const farmData = {
+                    crop_Type: document.getElementById('farmType').value,
+                    landArea: document.getElementById('landArea').value,
+                    soil_Type: document.getElementById('soilType').value,
+                    village: document.getElementById('village').value,
+                    district: document.getElementById('district').value,
+                    pincode: document.getElementById('pincode').value,
+                    state: document.getElementById('state').value,
+                };
+                console.log('Submitting farm data:', farmData);
+                const token = getCookie('token');
+
+                try {
+                    const response = await fetch(`${API_BASE_URL}/farms`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(farmData)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to create farm');
+                    }
+
+                    // Close modal, clear form, and refresh the table
+                    closeModal();
+                    addFarmForm.reset();
+                    fetchFarms(); 
+                    
+                } catch (error) {
+                    console.error('Error creating farm:', error);
+                    alert('Could not create farm. Please try again.');
+                }
+            };
+            
+            // --- Modal Handling ---
+            const openModal = () => modal.style.display = 'block';
+            const closeModal = () => modal.style.display = 'none';
+
+            addFarmBtn.addEventListener('click', openModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // --- Event Listeners ---
+            addFarmForm.addEventListener('submit', handleAddFarm);
+
+            // --- Initial Load ---
+            fetchFarms();
+        });
+    </script>
+</body>
+</html>

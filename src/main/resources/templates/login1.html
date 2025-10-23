@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroCli Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+    body {
+            background: linear-gradient(135deg, rgba(230,244,234,0.85) 0%, rgba(72, 73, 73, 0.09) 100%), url('https://thekitchencommunity.org/wp-content/uploads/2024/06/image-552.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+</style>
+<body>
+    <div class="container">
+        <div class="visual-panel">
+            <!-- <img src="/src/main/resources/static/images/logoAgroCli.png" alt="AgroCli Logo" class="panel-logo"> -->
+            <h2 class="panel-tagline">Unlock smarter agriculture with climate insights.</h2>
+            <img src="https://wallpaperaccess.com/full/488949.jpg" alt="Farm Background" class="background-image">
+        </div>
+        <div class="form-panel">
+            <img src="/images/logoAgroCli.png" alt="AgroCli Logo" class="form-logo">
+            <h1>Welcome Back to AgroCli</h1>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="10-digit mobile number" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; background: #f8fafc; font-size: 1rem; color: #222; box-sizing: border-box;">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <i class="fas fa-eye password-toggle"></i>
+                    </div>
+                </div>
+                <div class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember me</label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                <button type="submit" class="login-button">Log In</button>
+
+                <!-- <p class="or-separator">Or log in with:</p>
+                <div class="social-login">
+                    <a href="#" class="social-icon google"><i class="fab fa-google"></i></a>
+                    <a href="#" class="social-icon apple"><i class="fab fa-apple"></i></a>
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                </div> -->
+                <p class="signup-link">Don't have an account? <a href="/signUp">Sign Up</a></p>
+            </form>
+        </div>
+    </div>
+    <!-- Toast Container -->
+    <div id="toast" style="position: fixed; top: 20px; right: 20px; color: white; padding: 12px 20px; border-radius: 8px; display: none; font-weight: bold; min-width: 220px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+    </div>
+    <script>
+        // Basic JavaScript for password toggle (optional)
+        document.querySelector('.password-toggle').addEventListener('click', function() {
+            const passwordField = this.previousElementSibling;
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

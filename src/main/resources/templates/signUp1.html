@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroCli Sign Up</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        @media (max-width: 700px) {
+            .visual-panel {
+                display: none !important;
+            }
+            .form-panel {
+                width: 100%;
+                min-width: 0;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                max-width: 98vw;
+                margin: 10px auto;
+                border-radius: 12px;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+                padding: 0;
+            }
+            .visual-panel, .form-panel {
+                padding: 12px;
+                min-width: 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .background-image {
+                height: 120px;
+                border-radius: 8px;
+            }
+            .form-logo {
+                height: 60px;
+                width: 60px;
+                margin-bottom: 6px;
+            }
+            h1 {
+                font-size: 1.1rem;
+                margin-bottom: 6px;
+            }
+            form {
+                max-width: 98vw;
+                padding: 0 2vw;
+            }
+        }
+        body {
+            background: linear-gradient(135deg, rgba(208, 216, 210, 0.558) 0%, rgba(72, 73, 73, 0.85) 100%), url('https://media.istockphoto.com/photos/farmers-working-in-rice-field-picture-id1171590313?k=20&m=1171590313&s=612x612&w=0&h=yqGY-gOqY8yden2_XfNW5RCFJ5t1hsgFchVlxyfBI5c=') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+        }
+        /* Hide scrollbar for form-scroll */
+        .form-scroll {
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE 10+ */
+        }
+        .form-scroll::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        .container {
+            display: flex;
+            flex-direction: row;
+            height: 600px;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .visual-panel, .form-panel {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .form-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            min-height: 0;
+        }
+        .form-scroll {
+            overflow-y: auto;
+            width: 100%;
+            max-width: 350px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .background-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .form-logo {
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        form {
+            width: 100%;
+            max-width: 350px;
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        .login-button {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+        }
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .signup-link {
+            text-align: center;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #f8fafc;
+            font-size: 1rem;
+            color: #222;
+            box-sizing: border-box;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #22c55e;
+            background: #e6f4ea;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container" style="border-radius: 4%;">
+        <div class="visual-panel">
+            <!-- <img src="/src/main/resources/static/images/logoAgroCli.png" alt="AgroCli Logo" class="panel-logo" style="border-radius: 60%; height: 120px; width: 120px; display: block; margin: 0 auto 10px auto;"> -->
+            <h2 class="panel-tagline">Unlock smarter agriculture with climate insights.</h2>
+            <img src="https://www.fonewalls.com/wp-content/uploads/2020/04/720x1560-Wallpaper-HD-185.jpg" alt="Farm Background" class="background-image">
+        </div>
+        <div class="form-panel">
+            <div class="form-scroll">
+                <img src="/images/logoAgroCli.png" alt="AgroCli Logo" class="form-logo">
+                <h1>Create Your AgroCli Account</h1>
+                <form id="signupForm"> <div id="signupMessage" class="message-div"></div> <div class="input-group"></div>
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="role">Role</label>
+                        <select id="role" name="role" required class="input-field">
+                            <option value="FARMER">Farmer</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                            <i class="fas fa-eye password-toggle"></i>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required>
+                            <i class="fas fa-eye password-toggle"></i>
+                        </div>
+                    </div>
+                    <div class="terms-privacy">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    <button type="submit" class="login-button">Sign Up</button>
+                    <p class="signup-link">Already have an account? <a href="login1.html">Log In</a></p>
+                    <div id="signupMessage" style="margin-top:10px;text-align:center;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/register.js"></script>
+</body>
+</html>

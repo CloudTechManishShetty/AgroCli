@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-green: #4CAF50; /* A vibrant green for buttons */
+    --primary-blue: #2196F3; /* A calming blue */
+    --text-dark: #333;
+    --text-light: #666;
+    --border-color: #ddd;
+    --background-light: #f9f9f9;
+    --card-background: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+}
+
+.container {
+    display: flex;
+    max-width: 1000px;
+    width: 90%;
+    background-color: var(--card-background);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    min-height: 600px; /* Ensure a decent height */
+}
+
+.visual-panel {
+    flex: 1;
+    position: relative;
+    background-color: var(--primary-green); /* Fallback */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 40px;
+    color: white;
+    overflow: hidden; /* For image positioning */
+}
+
+.visual-panel .background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1; /* Behind other content */
+}
+
+.visual-panel::before { /* Overlay for text readability */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 100%);
+    z-index: 2;
+}
+
+.visual-panel .panel-logo {
+    width: 120px;
+    margin-bottom: 20px;
+    z-index: 3;
+}
+/* Ensure the logo's white background is removed or styled if needed */
+.visual-panel .panel-logo {
+    background: none; /* If your logo has a white background, you might need to make it transparent */
+}
+
+
+.visual-panel .panel-tagline {
+    font-size: 1.8em;
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 80%;
+    margin-top: auto; /* Pushes it to the bottom */
+    z-index: 3;
+}
+
+.form-panel {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-panel .form-logo {
+    width: 100px;
+    margin-bottom: 30px;
+}
+/* Ensure the logo's white background is removed or styled if needed */
+.form-panel .form-logo {
+    background: none; /* If your logo has a white background, you might need to make it transparent */
+}
+
+.form-panel h1 {
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.form-panel form {
+    width: 100%;
+    max-width: 350px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative; /* For password toggle */
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.input-group input[type="email"],
+.input-group input[type="password"],
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--text-dark);
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-green);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+.remember-me input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: var(--primary-green); /* Styles the checkbox */
+}
+
+.remember-me label {
+    flex-grow: 1;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.remember-me .forgot-password {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #6AC47C, var(--primary-green)); /* Green gradient */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-bottom: 25px;
+}
+
+.login-button:hover {
+    background: linear-gradient(to right, var(--primary-green), #6AC47C);
+    transform: translateY(-2px);
+}
+
+.or-separator {
+    text-align: center;
+    margin: 20px 0;
+    color: var(--text-light);
+    position: relative;
+    font-size: 0.9em;
+}
+
+.or-separator::before,
+.or-separator::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 1px;
+    background-color: var(--border-color);
+    top: 50%;
+}
+
+.or-separator::before {
+    left: 0;
+}
+
+.or-separator::after {
+    right: 0;
+}
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    font-size: 1.2em;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--background-light);
+    border-color: var(--primary-green);
+}
+
+.social-icon.google:hover { color: #DB4437; } /* Google Red */
+.social-icon.apple:hover { color: #000; } /* Apple Black */
+.social-icon.facebook:hover { color: #4267B2; } /* Facebook Blue */
+
+
+.signup-link, .signup-link a {
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--text-light);
+    text-decoration: none;
+}
+
+.signup-link a {
+    color: var(--primary-green);
+    font-weight: 500;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 500px;
+        min-height: auto;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .visual-panel {
+        display: none; /* Hide visual panel on small screens to save space */
+    }
+
+    .form-panel {
+        padding: 30px 20px;
+    }
+
+    .form-panel h1 {
+        font-size: 1.8em;
+        margin-bottom: 25px;
+    }
+
+    .form-panel .form-logo {
+        margin-bottom: 20px;
+    }
+
+    .login-button {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
