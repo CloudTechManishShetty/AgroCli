@@ -287,3 +287,65 @@ body {
   .logo svg { width: 30px; height: 30px; }
   .icon-btn { width: 40px; height: 40px; }
 }
+
+/*
+=====================================================
+  NEW STYLES FOR THE 5-DAY OUTLOOK
+=====================================================
+*/
+
+.weather-outlook {
+  padding: 10px 15px;
+  border-top: 1px solid #eee; /* A nice separator */
+}
+
+#forecast-outlook-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#forecast-outlook-list li {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+
+#forecast-outlook-list li:not(:last-child) {
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+/* Day name (e.g., "Tue") */
+.outlook-day {
+  font-weight: 600;
+  color: #333;
+  width: 50px; /* Aligns the column */
+}
+
+/* Weather icon */
+.outlook-icon {
+  color: #007bff; /* Match your theme */
+  width: 35px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* High / Low Temp */
+.outlook-temp {
+  font-weight: 500;
+  width: 90px;
+  text-align: left;
+}
+
+/* Rain info (e.g., "1.2 mm") */
+.outlook-rain {
+  margin-left: auto; /* Pushes it to the far right */
+  color: #555;
+  font-size: 0.85rem;
+}
+
+.outlook-rain .fa-tint {
+  color: #6bbaff;
+  margin-right: 3px;
+}

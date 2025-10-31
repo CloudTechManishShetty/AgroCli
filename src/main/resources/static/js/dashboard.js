@@ -125,3 +125,281 @@ function getAlertDetails(type) {
             return { className: 'alert-info', iconClass: 'fa-solid fa-circle-info' };
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetchWeather();
+  });
+
+  function fetchWeather() {
+    // 1. Get the user's current location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(onSuccess, onError);
+    } else {
+      console.error('Geolocation is not supported by this browser.');
+      updateWeatherError('Location N/A');
+    }
+  }
+
+  // 2. Callback function on successful geolocation
+//   function onSuccess(position) {
+//     const lat = position.coords.latitude;
+//     const lon = position.coords.longitude;
+    
+//     // !!! IMPORTANT: Replace 'YOUR_API_KEY' with your actual API key
+//     const apiKey = 'd2984ab342c76f91a5c44fba918c4e1e'; 
+//     const apiUrl = `https://api.agromonitoring.com/agro/1.0/weather/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}`;
+//     console.log('Fetching weather data from:', lat, lon);
+
+//     // 3. Fetch data from the weather API
+//     fetch(apiUrl)
+//       .then(response => {
+//         if (!response.ok) {
+//           throw new Error('Weather data not available.');
+//         }
+//         return response.json();
+//       })
+//       .then(data => {
+//         // 4. Process the API response (we take the first forecast item)
+//         if (data && data.length > 0) {
+//           const forecast = data[0];
+//           const tempK = forecast.main.temp;
+//           const iconCode = forecast.weather[0].icon;
+
+//           // Convert temperature from Kelvin to Celsius
+//           const tempC = (tempK - 273.15).toFixed(0);
+          
+//           // Get the correct Font Awesome icon class
+//           const faIconClass = mapIconToFontAwesome(iconCode);
+
+//           // 5. Update the HTML card
+//           updateWeatherCard(tempC, faIconClass);
+//         } else {
+//           throw new Error('No forecast data returned.');
+//         }
+//       })
+//       .catch(error => {
+//         console.error('Error fetching weather:', error);
+//         updateWeatherError('Data N/A');
+//       });
+//   }
+
+  function onSuccess(position) {
+  const lat = position.coords.latitude;
+  const lon = position.coords.longitude;
+  
+  const apiKey = 'd2984ab342c76f91a5c44fba918c4e1e'; 
+  const apiUrl = `https://api.agromonitoring.com/agro/1.0/weather/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}`;
+
+  fetch(apiUrl)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Weather data not available.');
+      }
+      return response.json();
+    })
+    .then(data => {
+      // 1. Process the API response (we take the first forecast item)
+      if (data && data.length > 0) {
+        
+        // --- 1. Update the MAIN card (Current Weather) ---
+        const currentForecast = data[0];
+        const tempK = currentForecast.main.temp;
+        const iconCode = currentForecast.weather[0].icon;
+        const tempC = (tempK - 273.15).toFixed(0);
+        const faIconClass = mapIconToFontAwesome(iconCode);
+        updateWeatherCard(tempC, faIconClass); // (Existing function)
+
+        // --- 2. Process the FULL list for the daily outlook ---
+        const dailySummary = processDailyForecast(data);
+
+        // --- 3. Display the new daily outlook ---
+        displayDailyForecast(dailySummary);
+
+      } else {
+        throw new Error('No forecast data returned.');
+      }
+    })
+    .catch(error => {
+      console.error('Error fetching weather:', error);
+      updateWeatherError('Data N/A');
+    });
+}
+
+  // Callback function for geolocation error
+  function onError(error) {
+    console.error('Error getting location:', error.message);
+    updateWeatherError('Location N/A');
+  }
+
+  /**
+   * Updates the weather card elements in the DOM.
+   * @param {string} temp - The temperature in Celsius.
+   * @param {string} iconClass - The Font Awesome icon class (e.g., 'fa-sun').
+   */
+  function updateWeatherCard(temp, iconClass) {
+    const tempElement = document.querySelector('.weather-card .temp');
+    const iconElement = document.querySelector('.weather-card .weather-visual i');
+
+    if (tempElement) {
+      tempElement.textContent = `${temp}°C`;
+    }
+    
+    if (iconElement) {
+      // Replaces all existing classes with the new ones
+      iconElement.className = `fa-solid ${iconClass}`;
+    }
+  }
+
+  /**
+   * Updates the card to show an error state.
+   * @param {string} message - The error message to display.
+   */
+  function updateWeatherError(message) {
+    const tempElement = document.querySelector('.weather-card .temp');
+    if (tempElement) {
+      tempElement.textContent = message;
+      tempElement.style.fontSize = '1.5rem'; // Make error text smaller
+    }
+  }
+
+  /**
+   * Maps Agromonitoring (OpenWeatherMap) icon codes to Font Awesome classes.
+   * @param {string} iconCode - The icon code from the API (e.g., '01d', '04n').
+   * @returns {string} The corresponding Font Awesome class.
+   */
+  function mapIconToFontAwesome(iconCode) {
+    const iconMap = {
+      '01d': 'fa-sun',           // clear sky day
+      '01n': 'fa-moon',          // clear sky night
+      '02d': 'fa-cloud-sun',     // few clouds day
+      '02n': 'fa-cloud-moon',    // few clouds night
+      '03d': 'fa-cloud',         // scattered clouds
+      '03n': 'fa-cloud',
+      '04d': 'fa-cloud-meatball', // broken clouds
+      '04n': 'fa-cloud-meatball',
+      '09d': 'fa-cloud-showers-heavy', // shower rain
+      '09n': 'fa-cloud-showers-heavy',
+      '10d': 'fa-cloud-sun-rain', // rain day
+      '10n': 'fa-cloud-moon-rain', // rain night
+      '11d': 'fa-cloud-bolt',    // thunderstorm
+      '11n': 'fa-cloud-bolt',
+      '13d': 'fa-snowflake',     // snow
+      '13n': 'fa-snowflake',
+      '50d': 'fa-smog',          // mist
+      '50n': 'fa-smog'
+    };
+    // Return the matching icon or a default 'question mark' icon if not found
+    return iconMap[iconCode] || 'fa-circle-question';
+  }
+
+  /**
+ * Processes the 3-hour forecast list into a daily summary.
+ * @param {Array} data - The full forecast data array from the API.
+ * @returns {Array} An array of objects, one for each day.
+ */
+function processDailyForecast(data) {
+  const dailyData = {};
+
+  // Loop through each 3-hour item
+  for (const item of data) {
+    const date = new Date(item.dt * 1000);
+    const dayKey = date.toISOString().split('T')[0]; // "YYYY-MM-DD"
+
+    // If this is the first time we see this day, initialize it
+    if (!dailyData[dayKey]) {
+      dailyData[dayKey] = {
+        dayName: date.toLocaleDateString('en-US', { weekday: 'short' }),
+        tempLow: item.main.temp_min,
+        tempHigh: item.main.temp_max,
+        totalRain: 0,
+        icons: []
+      };
+    }
+
+    // Update the daily values
+    dailyData[dayKey].tempLow = Math.min(dailyData[dayKey].tempLow, item.main.temp_min);
+    dailyData[dayKey].tempHigh = Math.max(dailyData[dayKey].tempHigh, item.main.temp_max);
+    
+    // Add rainfall if it exists for this 3-hour block
+    if (item.rain && item.rain['3h']) {
+      dailyData[dayKey].totalRain += item.rain['3h'];
+    }
+    
+    // Collect all icons for the day
+    dailyData[dayKey].icons.push(item.weather[0].icon);
+  }
+
+  // Convert the dailyData object into an array and clean up the values
+  const dailySummary = Object.values(dailyData).map(day => {
+    return {
+      dayName: day.dayName,
+      // Convert from Kelvin to Celsius and round
+      tempLow: (day.tempLow - 273.15).toFixed(0),
+      tempHigh: (day.tempHigh - 273.15).toFixed(0),
+      // Round rain to one decimal place
+      totalRain: day.totalRain.toFixed(1),
+      // Get the most important icon for the day
+      icon: getDominantDailyIcon(day.icons)
+    };
+  });
+
+  // The API gives 5 days, but sometimes this spans 6 calendar days.
+  // We'll take the first 5 days for a clean "5-Day Forecast".
+  return dailySummary.slice(0, 5);
+}
+
+// === ADD THIS NEW FUNCTION ===
+/**
+ * Injects the 5-day forecast into the HTML.
+ * @param {Array} dailySummary - The processed array from processDailyForecast.
+ */
+function displayDailyForecast(dailySummary) {
+  const container = document.getElementById('forecast-outlook-list');
+  if (!container) return; // Exit if the container isn't on the page
+
+  container.innerHTML = ''; // Clear any old data
+
+  for (const day of dailySummary) {
+    // Get the Font Awesome icon class (uses your existing function)
+    const faIcon = mapIconToFontAwesome(day.icon);
+
+    const listItem = document.createElement('li');
+    listItem.innerHTML = `
+      <span class="outlook-day">${day.dayName}</span>
+      <i class="outlook-icon fa-solid ${faIcon}"></i>
+      <span class="outlook-temp">${day.tempHigh}° / ${day.tempLow}°</span>
+      <span class="outlook-rain">
+        <i class="fa-solid fa-tint"></i> ${day.totalRain} mm
+      </span>
+    `;
+    container.appendChild(listItem);
+  }
+}
+
+// === ADD THIS NEW HELPER FUNCTION ===
+/**
+ * Finds the "most important" weather icon for a given day.
+ * (e.g., if it rains for only 3 hours, that's the icon we want to show)
+ * @param {Array} icons - An array of icon codes (e.g., ['01d', '02d', '10d'])
+ * @returns {string} The single most "severe" icon code.
+ */
+function getDominantDailyIcon(icons) {
+  // We define the "severity" priority
+  const priority = ['11d', '11n', // 1. Thunderstorm
+                    '09d', '09n', // 2. Shower Rain
+                    '10d', '10n', // 3. Rain
+                    '13d', '13n', // 4. Snow
+                    '50d', '50n', // 5. Mist
+                    '04d', '04n', // 6. Broken Clouds
+                    '03d', '03n', // 7. Scattered Clouds
+                    '02d', '02n'  // 8. Few Clouds
+                   ];
+  
+  for (const iconCode of priority) {
+    if (icons.includes(iconCode)) {
+      return iconCode; // Return the highest priority icon found
+    }
+  }
+
+  return icons[0] || '01d'; // Default to the first icon, or clear sky
+}
