@@ -19,6 +19,20 @@
 
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Chart.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
 
   <!-- Local stylesheet -->
   <link rel="stylesheet" href="/css/dashboard.css" />
@@ -67,35 +81,6 @@
 
             </div>
         </article>
-
-        <!-- Card: Farm Health Status & Suggestions -->
-        <article class="card farm-health-card">
-          <div class="card-header">
-            <h3>Farm Health Status &amp; Suggestions</h3>
-          </div>
-          <div class="card-body farm-health-body">
-            <div class="health-left">
-              <div class="doughnut-wrap">
-                <canvas id="farmHealthChart" width="220" height="220" aria-label="Farm health chart"></canvas>
-                <div class="doughnut-center">
-                  <div class="percent">82%</div>
-                  <div class="label">Health</div>
-                </div>
-              </div>
-            </div>
-            <div class="health-right">
-              <div class="suggestions-header">
-                <i class="fa-solid fa-robot"></i>
-                <h4>Suggestions from AgroCli Bot</h4>
-              </div>
-              <ol class="suggestions-list">
-                <li>Inspect Sector A for pests; apply recommended bio-pesticide.</li>
-                <li>Schedule irrigation tonight for Crop 2 (moisture < 20%).</li>
-                <li>Apply slow-release fertilizer to boost vigor (optional).</li>
-              </ol>
-            </div>
-          </div>
-        </article>
       </section>
 
       <!-- RIGHT column (narrower) -->
@@ -120,6 +105,37 @@
         </article>
       </aside>
     </div>
+    <section class="mt-8 bg-white p-6 rounded-lg shadow-lg">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Crop Suggestions & Market Analysis</h2>
+
+      <!-- Highlighted Sentence -->
+      <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-md mb-6">
+        <p class="text-green-800 font-medium">
+          "If you are thinking to Farm or do cultivation following are the Crops which will be suitable as per current and future weather and their market needs/price"
+        </p>
+      </div>
+
+      <!-- Graph Container -->
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">Crop Suitability by Location</h3>
+        <div class="relative h-80 w-full">
+            <!-- The chart will be drawn here -->
+            <canvas id="cropChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Article Title Suggestions -->
+      <div>
+        <h3 class="text-lg font-semibold text-gray-700 mb-2">Suggested Articles For You</h3>
+        <!-- This list would be populated by your API -->
+        <ul id="article-suggestions" class="list-disc list-inside space-y-2">
+            <li>
+                <a href="#" class="text-green-600 hover:underline">Maximizing Rice Yield in Black Soil: A 2025 Guide</a>
+            </li>
+        </ul>
+      </div>
+
+    </section>
   </main>
 
   <!-- Fixed Footer -->

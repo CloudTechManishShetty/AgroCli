@@ -178,40 +178,6 @@ body {
 .alert-info { background: rgba(76,175,80,0.05); border: 1px solid rgba(76,175,80,0.06); }
 .alert-info .alert-icon { background: var(--primary-green); }
 
-/* Farm health card specifics */
-.farm-health-body {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 18px;
-  align-items: center;
-}
-.health-left { display:flex; align-items:center; justify-content:center; }
-.doughnut-wrap {
-  width: 220px;
-  height: 220px;
-  position: relative;
-}
-.doughnut-center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%,-50%);
-  text-align: center;
-  pointer-events: none;
-}
-.doughnut-center .percent { font-size: 1.25rem; font-weight: 700; color: var(--text-dark); }
-.doughnut-center .label { font-size: 0.85rem; color: var(--muted); }
-
-/* Suggestions */
-.suggestions-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.suggestions-header i { color: var(--primary-blue); font-size: 1.15rem; }
-.suggestions-list { margin: 0; padding-left: 18px; color: var(--text-dark); }
-
 /* Weather card */
 .weather-body {
   display: flex;
@@ -232,16 +198,6 @@ body {
 }
 .weather-info .temp { font-size: 1.6rem; font-weight: 700; }
 .link-small { display:block; font-size: 0.9rem; color: var(--primary-blue); text-decoration: none; margin-top: 6px; }
-
-/* Market card */
-.market-chart-wrap { width: 100%; height: 120px; margin-bottom: 12px; }
-.market-summary { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
-.market-item { display:flex; align-items:center; gap: 10px; }
-.market-item i { width: 36px; height:36px; display:grid; place-items:center; border-radius: 8px; color: #fff; }
-.market-item.up i { background: rgba(34,197,94,0.9); }
-.market-item.down i { background: rgba(239,68,68,0.9); }
-.market-name { font-weight: 600; }
-.market-note { font-size: 0.85rem; color: var(--muted); }
 
 /* Footer */
 .site-footer {

@@ -1,42 +1,3 @@
-  // /* ---------------------------
-  //    Farm Health Doughnut Chart
-  //    --------------------------- */
-  // const farmCtx = document.getElementById('farmHealthChart');
-  // if (farmCtx) {
-  //   // Create doughnut chart showing 82% health
-  //   const farmHealthChart = new Chart(farmCtx, {
-  //     type: 'doughnut',
-  //     data: {
-  //       labels: ['Healthy', 'Not Healthy'],
-  //       datasets: [{
-  //         data: [82, 18],
-  //         backgroundColor: ['#4CAF50', '#E6E6E6'],
-  //         hoverBackgroundColor: ['#388E3C', '#dcdcdc'],
-  //         borderWidth: 0
-  //       }]
-  //     },
-  //     options: {
-  //       cutout: '72%', // hollow center
-  //       responsive: true,
-  //       maintainAspectRatio: false,
-  //       plugins: {
-  //         tooltip: {
-  //           enabled: true,
-  //           callbacks: {
-  //             label: function (context) {
-  //               const label = context.label || '';
-  //               const value = context.parsed ?? context.raw;
-  //               return `${label}: ${value}%`;
-  //             }
-  //           }
-  //         },
-  //         legend: { display: false }
-  //       }
-  //     }
-  //   });
-  // }
-
-
 // Wait for the HTML document to be fully loaded before running the script
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -57,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Part 2: New code to fetch and display announcements ---
     fetchAndDisplayAnnouncements();
+    loadChartData();
 });
 
 
@@ -139,49 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
       updateWeatherError('Location N/A');
     }
   }
-
-  // 2. Callback function on successful geolocation
-//   function onSuccess(position) {
-//     const lat = position.coords.latitude;
-//     const lon = position.coords.longitude;
-    
-//     // !!! IMPORTANT: Replace 'YOUR_API_KEY' with your actual API key
-//     const apiKey = 'd2984ab342c76f91a5c44fba918c4e1e'; 
-//     const apiUrl = `https://api.agromonitoring.com/agro/1.0/weather/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}`;
-//     console.log('Fetching weather data from:', lat, lon);
-
-//     // 3. Fetch data from the weather API
-//     fetch(apiUrl)
-//       .then(response => {
-//         if (!response.ok) {
-//           throw new Error('Weather data not available.');
-//         }
-//         return response.json();
-//       })
-//       .then(data => {
-//         // 4. Process the API response (we take the first forecast item)
-//         if (data && data.length > 0) {
-//           const forecast = data[0];
-//           const tempK = forecast.main.temp;
-//           const iconCode = forecast.weather[0].icon;
-
-//           // Convert temperature from Kelvin to Celsius
-//           const tempC = (tempK - 273.15).toFixed(0);
-          
-//           // Get the correct Font Awesome icon class
-//           const faIconClass = mapIconToFontAwesome(iconCode);
-
-//           // 5. Update the HTML card
-//           updateWeatherCard(tempC, faIconClass);
-//         } else {
-//           throw new Error('No forecast data returned.');
-//         }
-//       })
-//       .catch(error => {
-//         console.error('Error fetching weather:', error);
-//         updateWeatherError('Data N/A');
-//       });
-//   }
 
   function onSuccess(position) {
   const lat = position.coords.latitude;
@@ -402,4 +321,177 @@ function getDominantDailyIcon(icons) {
   }
 
   return icons[0] || '01d'; // Default to the first icon, or clear sky
+}
+
+// Function to fetch data and create the chart
+// async function loadChartData() {
+//     try {
+//         // 3. Call your API, including the Authorization header
+//         const response = await fetch('http://localhost:8080/api/analysis/crop-suitability');
+        
+//         if (!response.ok) {
+//             // This will help debug if the server itself crashes
+//             const errorText = await response.text();
+//             throw new Error(`Failed to fetch chart data: ${response.status} - ${errorText}`);
+//         }
+        
+//         const apiChartData = await response.json();
+
+//         // 2. Prepare data for Chart.js (This part is the same as your code)
+//         const chartLabels = apiChartData.locations;
+//         const chartDatasets = apiChartData.crops.map(crop => ({
+//             label: crop.name,
+//             data: crop.suitability,
+//             backgroundColor: crop.color,
+//             borderColor: crop.color.replace('0.7', '1'),
+//             borderWidth: 1
+//         }));
+
+//         // 3. Get the canvas element
+//         const ctx = document.getElementById('cropChart').getContext('2d');
+
+//         // 4. Create the chart (This part is the same as your code)
+//         new Chart(ctx, {
+//             type: 'bar',
+//             data: {
+//                 labels: chartLabels,
+//                 datasets: chartDatasets
+//             },
+//             options: {
+//                 responsive: true,
+//                 maintainAspectRatio: false,
+//                 scales: {
+//                     y: {
+//                         beginAtZero: true,
+//                         title: {
+//                             display: true,
+//                             text: 'Suitability / Market Demand Index'
+//                         }
+//                     },
+//                     x: {
+//                          title: {
+//                             display: true,
+//                             text: 'Your Farm Locations'
+//                         }
+//                     }
+//                 },
+//                 plugins: {
+//                     tooltip: {
+//                         mode: 'index',
+//                         intersect: false
+//                     },
+//                     legend: {
+//                         position: 'bottom',
+//                     }
+//                 }
+//             }
+//         });
+
+//     } catch (error) {
+//         console.error('Error loading chart:', error);
+//         // This will now show a more useful error message
+//         const chartElement = document.getElementById('cropChart');
+//         if (chartElement) {
+//             chartElement.parentElement.innerHTML = `<p style="color:red;">Could not load chart data. See console for details.</p>`;
+//         }
+//     }
+// }
+
+async function loadChartData() {
+
+    // Define a key to store our data in sessionStorage
+    const cacheKey = 'cropSuitabilityData';
+
+    try {
+        // --- 1. CHECK CACHE FIRST ---
+        // Try to get the data from sessionStorage
+        const cachedData = sessionStorage.getItem(cacheKey);
+
+        if (cachedData) {
+            // --- 2. CACHE HIT: Data was found ---
+            console.log("Loading chart data from cache...");
+            const apiChartData = JSON.parse(cachedData); // Parse the stored JSON string
+            buildChart(apiChartData); // Build the chart immediately
+            return; // Stop here, don't fetch from API
+        }
+
+        // --- 3. CACHE MISS: No data found, fetch from API ---
+        console.log("Fetching new chart data from API...");
+        const response = await fetch('http://localhost:8080/api/analysis/crop-suitability');
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Failed to fetch chart data: ${response.status} - ${errorText}`);
+        }
+        
+        const apiChartData = await response.json();
+
+        // --- 4. SAVE TO CACHE ---
+        // Save the new data to sessionStorage as a string
+        sessionStorage.setItem(cacheKey, JSON.stringify(apiChartData));
+
+        // --- 5. BUILD THE CHART ---
+        buildChart(apiChartData);
+
+    } catch (error) {
+        console.error('Error loading chart:', error);
+        const chartElement = document.getElementById('cropChart');
+        if (chartElement) {
+            chartElement.parentElement.innerHTML = `<p style="color:red;">Could not load chart data. See console for details.</p>`;
+        }
+    }
+}
+
+/**
+ * This new function contains your original chart-building logic.
+ * We call this either with cached data or new API data.
+ * @param {object} apiChartData - The JSON data from the API.
+ */
+function buildChart(apiChartData) {
+    const chartLabels = apiChartData.locations;
+    const chartDatasets = apiChartData.crops.map(crop => ({
+        label: crop.name,
+        data: crop.suitability,
+        backgroundColor: crop.color,
+        borderColor: crop.color.replace('0.7', '1'),
+        borderWidth: 1
+    }));
+
+    const ctx = document.getElementById('cropChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: chartLabels,
+            datasets: chartDatasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Suitability / Market Demand Index'
+                    }
+                },
+                x: {
+                     title: {
+                        display: true,
+                        text: 'Your Farm Locations'
+                    }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                },
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        }
+    });
 }

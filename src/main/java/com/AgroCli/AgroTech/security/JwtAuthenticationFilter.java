@@ -32,6 +32,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String path = request.getServletPath();
+        System.out.println("Filtering request: " + path);
         // Skip JWT authentication for public endpoints
         if (path.equals("/") || path.equals("/login") || path.equals("/signUp")
                 || path.startsWith("/css/") || path.startsWith("/js/")
