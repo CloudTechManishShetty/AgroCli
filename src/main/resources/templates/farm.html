@@ -7,8 +7,20 @@
     <link rel="stylesheet" href="/css/farm.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="/css/dashboard.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
 </head>
-<body>
+<body class="bg-gray-50 font-sans" style="padding-left: 0%; padding-right: 0%;">
     <header class="site-header">
         <div class="header-left">
         <!-- Simple SVG logo for AgroCli -->
@@ -18,7 +30,7 @@
         </a>
 
         <nav class="main-nav" role="navigation" aria-label="Main navigation">
-            <a href="/dashboard" class="nav-link active">Dashboard</a>
+            <a href="/dashboard" class="nav-link">Dashboard</a>
             <a href="/farm" class="nav-link">Farm</a>
             <a href="#" class="nav-link">AgroCli Bot</a>
             <a href="#" class="nav-link">About</a>
@@ -36,94 +48,126 @@
         </div>
         </div>
     </header>
-    <main class="container" style=" padding-top: 30px; margin-top: 15px;">
-        <section class="farm-list-card">
-            <div class="farm-list-header">
-                <h2>My Farms</h2>
-                <button class="add-farm-btn">
-                    <i class="fas fa-plus"></i> Add Farm
-                </button>
-            </div>
-            
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Farm Type</th>
-                            <th>Land Area (acres)</th>
-                            <th>Soil Type</th>
-                            <th>Village</th>
-                            <th>District</th>
-                            <th>Pincode</th>
-                            <th>State</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="farm-table-body">
-                        <tr>
-                            <td colspan="8" style="text-align: center;">Loading farms...</td>
-                        </tr>
-                    </tbody>
-                    <div id="addFarmModal" class="modal">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h2>Add New Farm</h2>
-                                <span class="close-btn">&times;</span>
-                            </div>
-                            <form id="addFarmForm">
-                                <div class="form-group">
-                                    <label for="farmType">Farm Type</label>
-                                    <input type="text" id="farmType" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="landArea">Land Area (in acres)</label>
-                                    <input type="number" step="0.01" id="landArea" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="soilType">Soil Type</label>
-                                    <input type="text" id="soilType" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="village">Village</label>
-                                    <input type="text" id="village" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="district">District</label>
-                                    <input type="text" id="district" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="pincode">Pincode</label>
-                                    <input type="text" id="pincode" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="state">State</label>
-                                    <input type="text" id="state" required>
-                                </div>
-                                <button type="submit" class="submit-btn">Save Farm</button>
-                            </form>
-                        </div>
-                    </div>
-                </table>
-            </div>
-        </section>
-    </main>
-    <footer class="site-footer">
-        <div class="footer-inner">
-        <div class="footer-left">
-            <small>© <span id="year"></span> AgroCli. All rights reserved.</small>
-            <nav class="footer-links">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            </nav>
+    <main>
+        <div class="farm-list-header" style="margin-top: 40px;">
+            <h2>My Farms</h2>
+            <button class="add-farm-btn">
+                <i class="fas fa-plus"></i> Add Farm
+            </button>
         </div>
 
-        <div class="footer-right social">
-            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <!-- Farms Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6" id="farmsContainer" style="margin-left: 24px; margin-right: 24px;">
+            <!-- Cards will be dynamically added here -->
         </div>
+
+        <!-- Move Modal OUTSIDE -->
+        <div id="addFarmModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 id="modalTitle"><b>Add New Farm</b></h1>
+                    <span class="close-btn">&times;</span>
+                </div>
+                <div class="formcont" style="display: flex;">
+                    <form id="addFarmForm">
+                        <input type="hidden" id="farmId">
+                        <div class="form-group">
+                            <label for="farmType">Farm Type</label>
+                            <select id="farmType" required>
+                                <option value="" disabled selected>Select crop type</option>
+                                <option value="Rice">Rice</option>
+                                <option value="Wheat">Wheat</option>
+                                <option value="Corn">Corn</option>
+                                <option value="Soybean">Soybean</option>
+                                <option value="Cotton">Cotton</option>
+                                <option value="Sugarcane">Sugarcane</option>
+                                <option value="Potato">Potato</option>
+                                <option value="Tomato">Tomato</option>
+                                <option value="Onion">Onion</option>
+                                <option value="Carrot">Carrot</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="landArea">Land Area (in acres)</label>
+                            <input type="number" step="0.01" id="landArea" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="soilType">Soil Type</label>
+                            <select id="soilType" required>
+                                <option value="" disabled selected>Select soil type</option>
+                                <option value="Sandy">Sandy Soil</option>
+                                <option value="Clay">Clay Soil</option>
+                                <option value="Silty">Black Soil</option>
+                                <option value="Peaty">Red Soil</option>
+                                <option value="Chalky">Shadow Soil</option>
+                                <option value="Loamy">Loamy Soil</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="village">Village</label>
+                            <input type="text" id="village" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District</label>
+                            <input type="text" id="district" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" required>
+                        </div>
+                        <button type="submit" class="submit-btn" id="modalSubmitBtn">Save Farm</button>
+                    </form>
+                </div>
+            </div>
         </div>
-    </footer>
+    </main>
+    <footer class="bg-gray-800 text-white py-8" style="margin-top: 30px;">
+          <div class="container mx-auto px-4">
+              <div style="margin-left: 200px;" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div>
+                      <h3 class="text-xl font-semibold mb-4">AgroCli</h3>
+                      <p class="text-gray-400">Manage Your Farm with AgroCli</p>
+                  </div>
+                  <div style="margin-left: 50px;">
+                      <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                      <nav class="flex flex-col space-y-2">
+                          <a href="#" class="text-gray-400 hover:text-white">About Us</a>
+                          <a href="#" class="text-gray-400 hover:text-white">Contact</a>
+                          <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+                          <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                      </nav>
+                  </div>
+                  <div>
+                      <h4 style="margin-left: 30px;" class="text-lg font-semibold mb-4">Follow Us</h4>
+                      <div class="flex space-x-4">
+                          <a href="#" class="text-gray-400 hover:text-white">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                              </svg>
+                          </a>
+                          <a href="#" class="text-gray-400 hover:text-white">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                              </svg>
+                          </a>
+                          <a href="#" class="text-gray-400 hover:text-white">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                              </svg>
+                          </a>
+                          <a href="#" aria-label="LinkedIn"><i class="text-gray-400 h-6 w-6 hover:text-white fa-brands fa-linkedin-in"></i></a>
+                      </div>
+                  </div>
+              </div>
+              <div class="mt-8 text-center text-gray-400">
+                  <p>&copy; 2025 AgroCli. All rights reserved BY Manish & Ganesh.</p>
+              </div>
+          </div>
+      </footer>
     <script>
         // This code will run when the page content is fully loaded
         document.addEventListener('DOMContentLoaded', () => {
@@ -135,6 +179,7 @@
             const modal = document.getElementById('addFarmModal');
             const closeModalBtn = document.querySelector('.close-btn');
             const addFarmForm = document.getElementById('addFarmForm');
+            const farmsContainer = document.getElementById('farmsContainer');
 
             // --- Helper function to get JWT token from cookies ---
             function getCookie(name) {
@@ -153,6 +198,7 @@
                 //     console.error('No token found, user might not be logged in.');
                 // }
                 // console.log('Fetching farms with token:', token);
+                
                 try {
                     const response = await fetch("http://localhost:8080/farms/by-farmer", {
                         method: 'GET',
@@ -176,7 +222,7 @@
 
             // --- Function to display farms in the table ---
             const displayFarms = (farms) => {
-                tableBody.innerHTML = ''; // Clear existing rows
+                farmsContainer.innerHTML = ''; // Clear existing rows
 
                 if (farms.length === 0) {
                     tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center;">No farms found. Click 'Add Farm' to start.</td></tr>`;
@@ -184,28 +230,67 @@
                 }
 
                 farms.forEach(farm => {
-                    const row = `
-                        <tr>
-                            <td>${farm.crop_Type}</td>
-                            <td>${farm.landArea}</td>
-                            <td>${farm.soil_Type}</td>
-                            <td>${farm.village}</td>
-                            <td>${farm.district}</td>
-                            <td>${farm.pincode}</td>
-                            <td>${farm.state}</td>
-                            <td>
-                                <button class="action-btn edit-btn" title="Edit"><i class="fas fa-pencil-alt"></i></button>
-                                <button class="action-btn delete-btn" title="Delete"><i class="fas fa-trash"></i></button>
-                            </td>
-                        </tr>
+                    const card = document.createElement("div");
+                    card.className = "farm-card bg-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 flex flex-col";
+
+                    card.setAttribute('data-farm', JSON.stringify(farm));
+
+                    card.innerHTML = `
+                        <!-- Card Header and Action Icons -->
+                        <div class="p-5 pb-0 flex justify-between items-start">
+                            <h2 class="text-xl font-semibold text-gray-900">${farm.crop_Type}, ${farm.village}</h2>
+
+                            <!-- Action Icons -->
+                            <div class="farm-card-actions flex space-x-3">
+                                <button title="Edit Farm" class="btn-edit text-gray-400 hover:text-blue-500"">
+                                    <!-- Edit Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                </button>
+                                <button title="Delete Farm" class="btn-delete text-gray-400 hover:text-red-500">
+                                    <!-- Delete Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Key Details -->
+                        <div class="p-5 space-y-3">
+                            <div>
+                                <span class="text-sm font-medium text-gray-500">Land Area</span>
+                                <p class="text-base text-gray-800">${farm.landArea} Acres</p>
+                            </div>
+                            <div>
+                                <span class="text-sm font-medium text-gray-500">Soil Type</span>
+                                <p class="text-base text-gray-800">${farm.soil_Type}</p>
+                            </div>
+                            <div>
+                                <span class="text-sm font-medium text-gray-500">Location</span>
+                                <p class="text-base text-gray-800">${farm.village}, ${farm.district}</p>
+                            </div>
+                        </div>
+
+                        <!-- Footer Link (Main CTA) -->
+                        <div class="farm-card-footer mt-auto p-5 border-t border-gray-100">
+                            <a href="/farms/${farm.farm_id}" class="font-semibold text-green-600 hover:text-green-700 transition-colors duration-200">
+                                View Dashboard &rarr;
+                            </a>
+                        </div>
                     `;
-                    tableBody.insertAdjacentHTML('beforeend', row);
+
+                    farmsContainer.appendChild(card);
                 });
             };
 
-            // --- CREATE FARM (POST Request) ---
-            const handleAddFarm = async (event) => {
+            // --- CREATE (POST) or UPDATE (PUT) FARM ---
+            const handleFarmSubmit = async (event) => {
                 event.preventDefault(); // Prevent default form submission
+
+                // Get the ID from the hidden field
+                const farmId = document.getElementById('farmId').value;
 
                 const farmData = {
                     crop_Type: document.getElementById('farmType').value,
@@ -216,12 +301,24 @@
                     pincode: document.getElementById('pincode').value,
                     state: document.getElementById('state').value,
                 };
-                console.log('Submitting farm data:', farmData);
+                
                 const token = getCookie('token');
+                
+                // --- Decide which API to call ---
+                let url = `${API_BASE_URL}/farms`;
+                let method = 'POST';
+
+                if (farmId) {
+                    // If we have an ID, we are UPDATING
+                    url = `${API_BASE_URL}/farms/${farmId}`;
+                    method = 'PUT'; // Or 'PATCH' if your API uses it
+                }
+
+                console.log(`Submitting farm data to ${url} with method ${method}`);
 
                 try {
-                    const response = await fetch(`${API_BASE_URL}/farms`, {
-                        method: 'POST',
+                    const response = await fetch(url, {
+                        method: method,
                         headers: {
                             'Content-Type': 'application/json',
                             'Authorization': `Bearer ${token}`
@@ -230,35 +327,116 @@
                     });
 
                     if (!response.ok) {
-                        throw new Error('Failed to create farm');
+                        throw new Error(`Failed to ${farmId ? 'update' : 'create'} farm`);
                     }
 
                     // Close modal, clear form, and refresh the table
-                    closeModal();
-                    addFarmForm.reset();
+                    closeModalAndReset(); // We will create this helper function next
                     fetchFarms(); 
                     
                 } catch (error) {
-                    console.error('Error creating farm:', error);
-                    alert('Could not create farm. Please try again.');
+                    console.error(`Error ${farmId ? 'updating' : 'creating'} farm:`, error);
+                    alert(`Could not ${farmId ? 'update' : 'create'} farm. Please try again.`);
                 }
             };
             
             // --- Modal Handling ---
             const openModal = () => modal.style.display = 'block';
-            const closeModal = () => modal.style.display = 'none';
+            
+            // This function will close the modal AND reset it to "Add Farm" mode
+            const closeModalAndReset = () => {
+                addFarmForm.reset(); // Clear all form fields
+                document.getElementById('farmId').value = ''; // Clear the hidden ID
 
-            addFarmBtn.addEventListener('click', openModal);
-            closeModalBtn.addEventListener('click', closeModal);
+                // Reset the title and button text
+                document.getElementById('modalTitle').textContent = 'Add New Farm';
+                document.getElementById('modalSubmitBtn').textContent = 'Save Farm';
+                
+                modal.style.display = 'none';
+            }
+
+            // --- NEW FUNCTION: Open modal for UPDATE ---
+            const openModalForUpdate = (farm) => {
+                // 1. Change modal to "Update Mode"
+                document.getElementById('modalTitle').textContent = 'Update Farm';
+                document.getElementById('modalSubmitBtn').textContent = 'Update Farm';
+                document.getElementById('farmId').value = farm.farm_id; // Store the ID
+                
+                // 2. Pre-fill the form fields
+                document.getElementById('farmType').value = farm.crop_Type;
+                document.getElementById('landArea').value = farm.landArea;
+                document.getElementById('soilType').value = farm.soil_Type;
+                document.getElementById('village').value = farm.village;
+                document.getElementById('district').value = farm.district;
+                document.getElementById('pincode').value = farm.pincode;
+                document.getElementById('state').value = farm.state;
+                
+                // 3. Open the modal
+                openModal();
+            };
+
+            // --- NEW FUNCTION: Handle DELETE ---
+            const handleDelete = async (farmId, farmCard) => {
+                if (!confirm('Are you sure you want to delete this farm?')) {
+                    return;
+                }
+
+                const token = getCookie('token');
+                
+                try {
+                    const response = await fetch(`${API_BASE_URL}/farms/${farmId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to delete farm');
+                    }
+                    
+                    // Remove the card from the UI directly
+                    farmCard.remove();
+                    alert('Farm deleted.');
+                    
+                    // Optional: you can call fetchFarms() instead to reload everything
+                    // fetchFarms();
+
+                } catch (error) {
+                    console.error('Error deleting farm:', error);
+                    alert('Could not delete farm. Please try again.');
+                }
+            };
+            
+            // --- Update Event Listeners for Modal ---
+            addFarmBtn.addEventListener('click', openModal); // This is for "Add"
+            closeModalBtn.addEventListener('click', closeModalAndReset); // Use new reset function
+            
             window.addEventListener('click', (event) => {
                 if (event.target === modal) {
-                    closeModal();
+                    closeModalAndReset(); // Use new reset function
                 }
             });
 
-            // --- Event Listeners ---
-            addFarmForm.addEventListener('submit', handleAddFarm);
+            addFarmForm.addEventListener('submit', handleFarmSubmit);
 
+            farmsContainer.addEventListener('click', (event) => {
+                const card = event.target.closest('.farm-card');
+                if (!card) return; // Clicked inside the container, but not on a card
+
+                // Get the full farm object we stored
+                const farm = JSON.parse(card.getAttribute('data-farm'));
+
+                // Check if the EDIT button was clicked
+                if (event.target.closest('.btn-edit')) {
+                    openModalForUpdate(farm);
+                }
+
+                // Check if the DELETE button was clicked
+                if (event.target.closest('.btn-delete')) {
+                    handleDelete(farm.farm_id, card);
+                }
+            });
             // --- Initial Load ---
             fetchFarms();
         });

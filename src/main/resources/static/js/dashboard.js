@@ -37,19 +37,12 @@ async function fetchAndDisplayAnnouncements() {
         }
         const announcements = await response.json();
 
-        // Clear any previous content (like a "Loading..." message)
-        container.innerHTML = '';
+        const allAnnouncementsHtml = []; // 1. Create an empty array
 
-        if (announcements.length === 0) {
-            container.innerHTML = '<p>No new announcements.</p>';
-            return;
-        }
-
-        // Loop through each announcement and create the HTML for it
         announcements.forEach(announcement => {
             const alertDetails = getAlertDetails(announcement.type);
             const alertTime = new Date(announcement.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            console.log(alertTime);
+
             const announcementHtml = `
                 <div class="alert-row ${alertDetails.className}">
                     <div class="alert-icon"><i class="${alertDetails.iconClass}"></i></div>
@@ -60,10 +53,30 @@ async function fetchAndDisplayAnnouncements() {
                     <div class="alert-time">${alertTime}</div>
                 </div>
             `;
-            // Add the new HTML to the container
-            container.insertAdjacentHTML('beforeend', announcementHtml);
+            
+            // 2. Add the HTML to the array instead of the DOM
+            allAnnouncementsHtml.push(announcementHtml);
         });
 
+        // 3. Now, build the final HTML
+        if (allAnnouncementsHtml.length > 0) {
+            // Join all individual alerts into one string
+            const listHtml = allAnnouncementsHtml.join('');
+
+            // Create the final structure with the duplicated list
+            const finalHtml = `
+                <div class="alerts-wrapper">
+                    <div class="alerts-list-group">${listHtml}</div>
+                    <div class="alerts-list-group">${listHtml}</div>
+                </div>
+            `;
+
+            // 4. Add the complete, wrapped content to the container once
+            container.innerHTML = finalHtml;
+        } else {
+            // Handle no announcements
+            container.innerHTML = '<p class="alert-info">No notifications right now.</p>';
+        }
     } catch (error) {
         console.error('Failed to fetch announcements:', error);
         container.innerHTML = '<p class="alert-critical">Could not load announcements.</p>';

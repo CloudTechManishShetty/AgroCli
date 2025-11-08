@@ -305,3 +305,31 @@ body {
   color: #6bbaff;
   margin-right: 3px;
 }
+
+#alerts-container {
+  /* Set a fixed height for your container */
+  height: 300px; 
+  overflow: hidden;
+  position: relative;
+}
+
+.alerts-wrapper {
+  /* Animate the wrapper moving up */
+  animation: scroll 10s linear infinite;
+  /* Adjust the 20s to be faster or slower */
+}
+
+/* Pause the animation on hover */
+#alerts-container:hover .alerts-wrapper {
+  animation-play-state: paused;
+}
+
+/* Define the scrolling animation */
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}

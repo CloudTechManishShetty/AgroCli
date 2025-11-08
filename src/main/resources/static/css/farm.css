@@ -140,7 +140,7 @@ tbody tr:hover {
     padding: 2rem;
     border-radius: 12px;
     width: 90%;
-    max-width: 500px;
+    max-width: 800px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     animation: slide-down 0.3s ease-out;
 }
@@ -217,4 +217,97 @@ tbody tr:hover {
         transform: translateY(0);
         opacity: 1;
     }
+}
+
+/* A little extra style to make the clickable card group work nicely */
+        .farm-card {
+            position: relative;
+            /* This makes the link cover the card */
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .farm-card-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 10;
+            /* Make the link invisible but clickable */
+            opacity: 0;
+        }
+        .farm-card-content {
+            /* Ensure content is above the invisible link */
+            position: relative;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .farm-card-actions {
+            /* Ensure icons are on top */
+            position: relative;
+            z-index: 30;
+        }
+        .farm-card-footer {
+             /* Ensure footer link is on top */
+            position: relative;
+            z-index: 30;
+        }
+
+.formcont {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+form {
+  width: 100%;
+  max-width: 800px; /* keeps form centered & not too wide */
+  display: flex;
+  flex-wrap: wrap; /* allows wrapping to next line */
+  gap: 20px; /* space between form groups */
+}
+
+.form-group {
+  flex: 1 1 calc(50% - 20px); /* two fields per row */
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive for smaller screens (1 field per row) */
+@media (max-width: 600px) {
+  .form-group {
+    flex: 1 1 100%;
+  }
 }

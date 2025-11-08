@@ -27,6 +27,11 @@ public class HomeController {
         return "dashboard";
     }
     
+    // @GetMapping("/farm")
+    // public String farmPage() {
+    //     return "farm";
+    // }
+
     @GetMapping("/farm")
     public String farmPage() {
         return "farm";
