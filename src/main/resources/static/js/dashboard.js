@@ -336,80 +336,6 @@ function getDominantDailyIcon(icons) {
   return icons[0] || '01d'; // Default to the first icon, or clear sky
 }
 
-// Function to fetch data and create the chart
-// async function loadChartData() {
-//     try {
-//         // 3. Call your API, including the Authorization header
-//         const response = await fetch('http://localhost:8080/api/analysis/crop-suitability');
-        
-//         if (!response.ok) {
-//             // This will help debug if the server itself crashes
-//             const errorText = await response.text();
-//             throw new Error(`Failed to fetch chart data: ${response.status} - ${errorText}`);
-//         }
-        
-//         const apiChartData = await response.json();
-
-//         // 2. Prepare data for Chart.js (This part is the same as your code)
-//         const chartLabels = apiChartData.locations;
-//         const chartDatasets = apiChartData.crops.map(crop => ({
-//             label: crop.name,
-//             data: crop.suitability,
-//             backgroundColor: crop.color,
-//             borderColor: crop.color.replace('0.7', '1'),
-//             borderWidth: 1
-//         }));
-
-//         // 3. Get the canvas element
-//         const ctx = document.getElementById('cropChart').getContext('2d');
-
-//         // 4. Create the chart (This part is the same as your code)
-//         new Chart(ctx, {
-//             type: 'bar',
-//             data: {
-//                 labels: chartLabels,
-//                 datasets: chartDatasets
-//             },
-//             options: {
-//                 responsive: true,
-//                 maintainAspectRatio: false,
-//                 scales: {
-//                     y: {
-//                         beginAtZero: true,
-//                         title: {
-//                             display: true,
-//                             text: 'Suitability / Market Demand Index'
-//                         }
-//                     },
-//                     x: {
-//                          title: {
-//                             display: true,
-//                             text: 'Your Farm Locations'
-//                         }
-//                     }
-//                 },
-//                 plugins: {
-//                     tooltip: {
-//                         mode: 'index',
-//                         intersect: false
-//                     },
-//                     legend: {
-//                         position: 'bottom',
-//                     }
-//                 }
-//             }
-//         });
-
-//     } catch (error) {
-//         console.error('Error loading chart:', error);
-//         // This will now show a more useful error message
-//         const chartElement = document.getElementById('cropChart');
-//         if (chartElement) {
-//             chartElement.parentElement.innerHTML = `<p style="color:red;">Could not load chart data. See console for details.</p>`;
-//         }
-//     }
-// }
-
 async function loadChartData() {
 
     // Define a key to store our data in sessionStorage
@@ -508,3 +434,60 @@ function buildChart(apiChartData) {
         }
     });
 }
+
+tsParticles.load("tsparticles", {
+    background: { color: { value: "transparent" } },
+    fpsLimit: 60,
+    particles: {
+      number: { value: 150 },
+      color: { value: "#ffdd00" },
+      move: { speed: 1, direction: "none", outModes: "bounce" },
+      size: { value: { min: 2, max: 4 } },
+      opacity: { value: 0.9 },
+      move: {
+        enable: true,
+        speed: 25,
+        direction: "bottom",
+        straight: true,
+        outModes: "out"
+      }
+    },
+    detectRetina: true
+  });
+
+// Ensure this code runs after the DOM is fully loaded
+document.addEventListener('DOMContentLoaded', () => {
+    const profileToggle = document.getElementById('profileToggle');
+    const profileDropdown = document.getElementById('profileDropdown');
+
+    if (profileToggle && profileDropdown) {
+        profileToggle.addEventListener('click', (event) => {
+            event.stopPropagation(); // Prevent the click from immediately bubbling up to the document
+            profileDropdown.classList.toggle('hidden'); // Toggle the 'hidden' class
+        });
+
+        // Close the dropdown if the user clicks anywhere outside of it
+        document.addEventListener('click', (event) => {
+            if (!profileDropdown.contains(event.target) && !profileToggle.contains(event.target)) {
+                profileDropdown.classList.add('hidden'); // Hide the dropdown
+            }
+        });
+
+        // --- Example of populating profile data (you would get this from your backend) ---
+        // You would typically fetch user data here. For now, let's use static data.
+        const userNameElement = document.getElementById('profileUserName');
+        const userEmailElement = document.getElementById('profileUserEmail');
+        const userAvatarElement = profileDropdown.querySelector('img'); // Get the img inside the dropdown
+
+        if (userNameElement) {
+            userNameElement.textContent = 'Manish Kumar'; // Replace with actual user name
+        }
+        if (userEmailElement) {
+            userEmailElement.textContent = 'manish.k@agrocli.com'; // Replace with actual user email
+        }
+        if (userAvatarElement) {
+            userAvatarElement.src = '/images/myimg.jpg'; // Replace with actual user avatar
+            userAvatarElement.alt = 'Manish Kumar Avatar';
+        }
+    }
+});

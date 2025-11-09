@@ -16,6 +16,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.0.0/tsparticles.bundle.min.js"></script>
 
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -37,9 +39,9 @@
   <!-- Local stylesheet -->
   <link rel="stylesheet" href="/css/dashboard.css" />
 </head>
-<body>
+<body style="background: #F5F5F5;">
   <!-- Fixed Header -->
-  <header class="site-header">
+  <header class="site-header" style="background: #ffffff96;">
     <div class="header-left">
       <!-- Simple SVG logo for AgroCli -->
       <a class="logo" href="#" aria-label="AgroCli Home">
@@ -47,12 +49,12 @@
         <span class="brand">AgroCli</span>
       </a>
 
-      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <nav class="main-nav" role="navigation" aria-label="Main navigation" style="margin-left: 50rem;">
         <a href="/dashboard" class="nav-link ">Dashboard</a>
         <a href="/farm" class="nav-link">Farm</a>
         <a href="#" class="nav-link">AgroCli Bot</a>
         <a href="#" class="nav-link">About</a>
-        <a href="#" class="nav-link">My Profile</a>
+        <!-- <a href="#" class="nav-link">My Profile</a> -->
       </nav>
     </div>
 
@@ -61,23 +63,70 @@
         <i class="fa-solid fa-bell"></i>
         <span class="badge">3</span>
       </div>
-      <div class="icon-btn profile" title="My profile">
-        <i class="fa-regular fa-circle-user"></i>
-      </div>
+      <div class="relative">
+  <div class="icon-btn profile-toggle" title="My profile" id="profileToggle">
+    <i class="fa-regular fa-circle-user"></i>
+  </div>
+
+  <div
+    id="profileDropdown"
+    class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl py-2 z-50 hidden"
+  >
+    <div class="p-4 border-b border-gray-200 text-center">
+      <img
+        src="/images/myimg.jpg"
+        alt="User Avatar"
+        class="h-16 w-16 rounded-full mx-auto mb-2 object-cover"
+      />
+      <p class="text-lg font-semibold text-gray-800" id="profileUserName">
+        John Doe
+      </p>
+      <p class="text-sm text-gray-500" id="profileUserEmail">
+        john.doe@example.com
+      </p>
+    </div>
+
+    <div class="py-2">
+      <a
+        href="/my-profile"
+        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+      >
+        <i class="fa-solid fa-user-circle mr-2"></i> View Profile
+      </a>
+
+      <a
+        href="/settings"
+        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+      >
+        <i class="fa-solid fa-gear mr-2"></i> Settings
+      </a>
+
+      <div class="border-t border-gray-200 my-2"></div>
+
+      <a
+        href="/logout"
+        class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+      >
+        <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout
+      </a>
+    </div>
+  </div>
+</div>
+
     </div>
   </header>
 
   <!-- Main content -->
-  <main class="main-wrapper">
+  <main class="main-wrapper" style="margin-left: 30px; margin-right: 30px; width: auto; max-width: none;">
     <div class="dashboard-grid">
       <!-- LEFT column (wider) -->
       <section class="col-left">
         <!-- Card: Notifications & Alerts -->
         <article class="card">
             <div class="card-header">
-                <h3>Notifications &amp; Alerts</h3>
+                <h1 style="color: rgb(185, 43, 43); font-size: larger;"><b>Notifications &amp; Alerts</b></h1>
             </div>
-            <div id="alerts-container" class="card-body alerts-list">
+            <div id="alerts-container" class="card-body alerts-list" style="text-align: left;">
 
             </div>
         </article>
@@ -85,57 +134,84 @@
 
       <!-- RIGHT column (narrower) -->
       <aside class="col-right">
-        <!-- Card: Weather Forecast -->
-        <article class="card weather-card">
-          <div class="card-header">
-            <h3>Weather Forecast</h3>
-          </div>
-          <div class="card-body weather-body">
-            <div class="weather-visual">
-              <i class="fa-solid fa-cloud-sun"></i> </div>
-            <div class="weather-info">
-              <div class="temp">0°C</div> <a class="link-small" href="#" aria-label="7-Day Outlook">5-Day Outlook →</a>
+
+        <div style="gap: 20px;">
+
+          <article class="card weather-card" style="height: 404px; flex: 1;">
+            <div id="tsparticles"></div>
+            <div class="card-header">
+              <h3 style="color: #1b1d18;">Weather Forecast</h3>
             </div>
-          </div>
-  
-        <div class="card-footer weather-outlook">
-          <ul id="forecast-outlook-list">
-            </ul>
+            <div class="card-body weather-body">
+              <div class="weather-visual">
+                <i class="fa-solid fa-cloud-sun"></i>
+              </div>
+              <div class="weather-info">
+                <div class="temp">0°C</div>
+                <a class="link-small" href="#" aria-label="5-Day Outlook">5-Day Outlook →</a>
+              </div>
+            </div>
+            <div class="card-footer weather-outlook">
+              <ul id="forecast-outlook-list">
+              </ul>
+            </div>
+          </article>
         </div>
-        </article>
-      </aside>
+      </aside> 
     </div>
-    <section class="mt-8 bg-white p-6 rounded-lg shadow-lg">
-      <h2 class="text-2xl font-bold text-gray-800 mb-4">Crop Suggestions & Market Analysis</h2>
+    <!-- Parent container -->
+    <div class="crop-analysis-container">
+      
+      <!-- LEFT: Crop Suggestions & Market Analysis -->
+      <section class="mt-8 bg-white p-6 rounded-lg shadow-lg crop-section">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4" style="color: rgb(45, 173, 45);">
+          Crop Suggestions & Market Analysis
+        </h2>
 
-      <!-- Highlighted Sentence -->
-      <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-md mb-6">
-        <p class="text-green-800 font-medium">
-          "If you are thinking to Farm or do cultivation following are the Crops which will be suitable as per current and future weather and their market needs/price"
-        </p>
-      </div>
-
-      <!-- Graph Container -->
-      <div class="mb-6">
-        <h3 class="text-lg font-semibold text-gray-700 mb-2">Crop Suitability by Location</h3>
-        <div class="relative h-80 w-full">
-            <!-- The chart will be drawn here -->
-            <canvas id="cropChart"></canvas>
+        <!-- Highlighted Sentence -->
+        <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-md mb-6">
+          <p class="text-green-800 font-medium">
+            "If you are thinking to Farm or do cultivation following are the Crops which will be suitable as per current and future weather and their market needs/price"
+          </p>
         </div>
-      </div>
 
-      <!-- Article Title Suggestions -->
-      <div>
-        <h3 class="text-lg font-semibold text-gray-700 mb-2">Suggested Articles For You</h3>
-        <!-- This list would be populated by your API -->
-        <ul id="article-suggestions" class="list-disc list-inside space-y-2">
+        <!-- Graph Container -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-gray-700 mb-2">Crop Suitability by Location</h3>
+          <div class="relative h-80 w-full">
+            <canvas id="cropChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Article Title Suggestions -->
+        <div>
+          <h3 class="text-lg font-semibold text-gray-700 mb-2">Suggested Articles For You</h3>
+          <ul id="article-suggestions" class="list-disc list-inside space-y-2">
             <li>
-                <a href="#" class="text-green-600 hover:underline">Maximizing Rice Yield in Black Soil: A 2025 Guide</a>
+              <a href="#" class="text-green-600 hover:underline">
+                Maximizing Rice Yield in Black Soil: A 2025 Guide
+              </a>
             </li>
-        </ul>
-      </div>
+          </ul>
+        </div>
+      </section>
 
-    </section>
+      <!-- RIGHT: Govt Agriculture Links -->
+      <article class="card gov-links-card" style="margin-top: 35px; height: 40rem;">
+        <div class="card-header">
+          <h3 style="color: #1b1d18;">Govt Agriculture Portals</h3>
+        </div>
+        <div class="card-body gov-links-body">
+          <ul>
+            <li><a href="https://mausam.imd.gov.in/" target="_blank">IMD Mausam</a></li>
+            <li><a href="https://meghdoot.agromet.gov.in/" target="_blank">Meghdoot</a></li>
+            <li><a href="https://farmer.gov.in/" target="_blank">Farmer Portal</a></li>
+            <li><a href="https://agricoop.nic.in/" target="_blank">AgriCoop</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
   </main>
 
   <footer class="bg-gray-800 text-white py-8">
