@@ -36,4 +36,9 @@ public class HomeController {
     public String farmPage() {
         return "farm";
     }
+
+    @GetMapping("/about")
+    public String aboutPage() {
+        return "about";
+    }   
 }

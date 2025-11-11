@@ -480,14 +480,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const userAvatarElement = profileDropdown.querySelector('img'); // Get the img inside the dropdown
 
         if (userNameElement) {
-            userNameElement.textContent = 'Manish Kumar'; // Replace with actual user name
+            userNameElement.textContent = 'Manish Shetty'; // Replace with actual user name
         }
         if (userEmailElement) {
-            userEmailElement.textContent = 'manish.k@agrocli.com'; // Replace with actual user email
+            userEmailElement.textContent = 'manish.shetty@agrocli.com'; // Replace with actual user email
         }
         if (userAvatarElement) {
             userAvatarElement.src = '/images/myimg.jpg'; // Replace with actual user avatar
-            userAvatarElement.alt = 'Manish Kumar Avatar';
+            userAvatarElement.alt = 'Manish Shetty Avatar';
         }
     }
 });
