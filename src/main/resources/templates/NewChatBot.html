@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriBot</title>
+    <style>
+        /* --- 1. Basic Setup & Theme --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f7f9f5; /* Light greenish-white */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        :root {
+            --primary-green: #4CAF50; /* Primary brand color */
+            --dark-green: #388E3C;
+            --user-blue: #2196F3;
+            --light-gray: #f1f1f1;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        /* --- 2. Chat Container --- */
+        .chat-container {
+            width: 90%;
+            max-width: 500px;
+            height: 70vh;
+            max-height: 600px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- 3. Chat Header --- */
+        .chat-header {
+            background: var(--primary-green);
+            color: var(--text-light);
+            padding: 16px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-bottom: 4px solid var(--dark-green);
+        }
+        .chat-header h2 {
+            margin: 0;
+        }
+
+        /* --- 4. Chat Window (Messages) --- */
+        .chat-window {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 75%;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background: var(--light-gray);
+            color: var(--text-dark);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: var(--user-blue);
+            color: var(--text-light);
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        /* --- 5. Default Question Buttons --- */
+        .default-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 20px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .default-questions button {
+            background: none;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .default-questions button:hover {
+            background: var(--primary-green);
+            color: var(--text-light);
+        }
+
+        /* --- 6. Input Area --- */
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .chat-input button {
+            background: var(--primary-green);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .chat-input button:hover {
+            background: var(--dark-green);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>AgroCliBot</h2>
+        </div>
+
+        <div class="chat-window" id="chat-window">
+            </div>
+
+        <div class="default-questions" id="default-questions">
+            </div>
+
+        <form class="chat-input" id="chat-form">
+            <input type="text" id="message-input" placeholder="Type your question here...">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        // --- Get DOM Elements ---
+        const chatWindow = document.getElementById('chat-window');
+        const chatForm = document.getElementById('chat-form');
+        const messageInput = document.getElementById('message-input');
+        const defaultQuestionsContainer = document.getElementById('default-questions');
+
+        // --- Define Default Questions ---
+        const defaultQuestions = [
+            "What crops are good for sandy soil?",
+            "How do I control aphids?",
+            "What is crop rotation?",
+            "Fertilizer basics"
+        ];
+
+        // --- Event Listeners ---
+        // Run when the page first loads
+        document.addEventListener('DOMContentLoaded', () => {
+            displayWelcomeMessage();
+            addDefaultQuestionButtons();
+        });
+
+        // Run when the user submits the form
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Stop the page from reloading
+            const message = messageInput.value.trim();
+            if (message) {
+                handleUserMessage(message);
+                messageInput.value = ''; // Clear the input
+            }
+        });
+
+        // --- Core Functions ---
+
+        // 1. Handle user message (display it and get a bot response)
+        function handleUserMessage(message) {
+            // Display user's message
+            displayMessage(message, 'user');
+
+            // Get bot's response
+            // We use a small delay to make it feel like the bot is "thinking"
+            setTimeout(() => {
+                const botResponse = getBotResponse(message);
+                displayMessage(botResponse, 'bot');
+            }, 500);
+        }
+
+        // 2. Display a message in the chat window
+        function displayMessage(message, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender);
+            messageElement.textContent = message;
+            chatWindow.appendChild(messageElement);
+
+            // Auto-scroll to the bottom
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        // 3. Display the initial welcome message
+        function displayWelcomeMessage() {
+            displayMessage("Hello! I'm AgriBot. I can help with basic farming questions. Feel free to ask me something or use one of the prompts below.", 'bot');
+        }
+
+        // 4. Add the default question buttons
+        function addDefaultQuestionButtons() {
+            defaultQuestions.forEach(question => {
+                const button = document.createElement('button');
+                button.textContent = question;
+                button.addEventListener('click', () => {
+                    handleUserMessage(question); // When clicked, treat it as a user message
+                });
+                defaultQuestionsContainer.appendChild(button);
+            });
+        }
+
+        // 5. 🤖 THE BOT BRAIN (Basic Rule-Based Logic) 🤖
+        function getBotResponse(input) {
+            const lowerInput = input.toLowerCase();
+
+            // Simple keyword matching
+            if (lowerInput.includes("hello") || lowerInput.includes("hi")) {
+                return "Hello there! How can I assist you with your farming needs?";
+            }
+            
+            if (lowerInput.includes("soil") && lowerInput.includes("sandy")) {
+                return "For sandy soil, root vegetables like carrots, radishes, and potatoes are great. Melons and strawberries also do well.";
+            }
+
+            if (lowerInput.includes("aphids") || lowerInput.includes("pest")) {
+                return "To control aphids, you can introduce natural predators like ladybugs, spray plants with a mix of water and mild soap, or use neem oil.";
+            }
+
+            if (lowerInput.includes("crop rotation")) {
+                return "Crop rotation is the practice of growing different types of crops in the same area across a sequence of growing seasons. It helps reduce soil erosion and increases soil fertility and crop yield.";
+            }
+
+            if (lowerInput.includes("fertilizer")) {
+                return "Fertilizers help plants grow by providing essential nutrients. The main nutrients are Nitrogen (N) for leaf growth, Phosphorus (P) for root/flower growth, and Potassium (K) for overall plant health.";
+            }
+            
+            if (lowerInput.includes("thanks") || lowerInput.includes("thank you")) {
+                return "You're welcome! Do you have any other questions?";
+            }
+
+            // Default fallback response
+            return "I'm sorry, I'm just a simple bot. I don't have information on that yet. Try asking about soil, pests, or crop rotation.";
+        }
+
+    </script>
+</body>
+</html>
