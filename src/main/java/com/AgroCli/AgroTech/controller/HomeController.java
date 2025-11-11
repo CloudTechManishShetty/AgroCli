@@ -26,11 +26,6 @@ public class HomeController {
     public String dashboardPage() {
         return "dashboard";
     }
-    
-    // @GetMapping("/farm")
-    // public String farmPage() {
-    //     return "farm";
-    // }
 
     @GetMapping("/farm")
     public String farmPage() {
@@ -41,4 +36,9 @@ public class HomeController {
     public String aboutPage() {
         return "about";
     }   
+
+    @GetMapping("/agrocli-bot")
+    public String agrocliBotPage() {
+        return "agroCliBot";
+    }
 }

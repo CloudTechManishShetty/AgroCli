@@ -1,0 +1,166 @@
+ /* --- 1. Basic Setup & Theme --- */
+        :root {
+            --primary-green: #4CAF50; /* Primary brand color */
+            --dark-green: #388E3C;
+            --user-blue: #2196F3;
+            --light-gray: #f1f1f1;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        /* --- 2. Chat Container --- */
+        .chat-container {
+            width: 90%;
+            max-width: 600px;
+            height: 70vh;
+            max-height: 12000px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- 3. Chat Header --- */
+        .chat-header {
+            background: var(--primary-green);
+            color: var(--text-light);
+            padding: 16px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-bottom: 4px solid var(--dark-green);
+        }
+        .chat-header h2 {
+            margin: 0;
+        }
+
+        /* --- 4. Chat Window (Messages) --- */
+        .chat-window {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 75%;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background: var(--light-gray);
+            color: var(--text-dark);
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: var(--user-blue);
+            color: var(--text-light);
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        /* --- 5. Default Question Buttons --- */
+        .default-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 20px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .default-questions button {
+            background: none;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .default-questions button:hover {
+            background: var(--primary-green);
+            color: var(--text-light);
+        }
+
+        /* --- 6. Input Area --- */
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .chat-input button {
+            background: var(--primary-green);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .chat-input button:hover {
+            background: var(--dark-green);
+        }
+
+        .message.bot-error {
+        background-color: #ffebee;
+        color: #b71c1c;
+        border: 1px solid #f44336;
+        }
+
+        /* For the typing indicator */
+        .message.typing-indicator {
+        padding: 15px 20px;
+        display: inline-block;
+        }
+
+        .message.typing-indicator span {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #90A4AE; /* A neutral gray */
+        margin: 0 2px;
+        animation: typing-bounce 1s infinite alternate;
+        }
+
+        .message.typing-indicator span:nth-child(2) {
+        animation-delay: 0.2s;
+        }
+        .message.typing-indicator span:nth-child(3) {
+        animation-delay: 0.4s;
+        }
+
+        @keyframes typing-bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-3px); }
+        }
