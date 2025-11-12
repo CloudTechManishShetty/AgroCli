@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgroCli — Farmer Community</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            'agro-green': '#2DAD2D', 
+          }
+        },
+      },
+    }
+  </script>
+
+  <link rel="stylesheet" href="/css/dashboard.css" />
+
+  <style>
+    body {
+      background-color: #F5F5F5;
+      font-family: 'Poppins', sans-serif;
+    }
+    /* Simple style for form labels */
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #374151; /* text-gray-700 */
+    }
+  </style>
+
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <header class="site-header fixed top-0 left-0 w-full z-50">
+    <div class="header-left">
+      <a class="logo" href="/dashboard" aria-label="AgroCli Home">
+        <img src="/images/logoAgroCli.png" alt="AgroCli Logo" style="height: 48px; width: 48px;" class="form-logo">
+        <span class="brand">AgroCli</span>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation" style="margin-left: 51rem;">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/farm" class="nav-link">Farm</a>
+        <a href="/agrocli-bot" class="nav-link">AgroCli Bot</a>
+        <a href="/community" class="nav-link">Community</a> 
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full max-w-7xl mx-auto pt-24 pb-12 px-8">
+
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">
+      Farmer Community
+    </h1>
+
+    <section class="bg-white p-6 rounded-lg shadow-lg mb-8">
+      <form id="farmer-search-form">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          
+          <div>
+            <label for="filter-state" class="form-label">State</label>
+            <select id="filter-state" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+              <option value="">All States</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Punjab">Punjab</option>
+              </select>
+          </div>
+
+          <div>
+            <label for="filter-district" class="form-label">District</label>
+            <input type="text" id="filter-district" placeholder="e.g., Pune" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+          </div>
+
+          <div>
+            <label for="filter-farm-type" class="form-label">Farm Type</label>
+            <select id="filter-farm-type" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+              <option value="">All Types</option>
+              <option value="Rice">Rice</option>
+              <option value="Wheat">Wheat</option>
+              <option value="Sugarcane">Sugarcane</option>
+              <option value="Cotton">Cotton</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Poultry">Poultry</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="w-full bg-green-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+            Search
+          </button>
+
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <div id="farmer-results-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <p id="results-placeholder" class="col-span-full text-center text-gray-500">
+          Search for farmers to see results.
+        </p>
+
+        <div class="bg-white p-5 rounded-lg shadow-lg text-center transition-all hover:shadow-xl">
+          <img src="/images/default-avatar.png" alt="Farmer" class="w-24 h-24 rounded-full mx-auto mb-3 border-2 border-gray-200 object-cover">
+          <h3 class="text-lg font-semibold text-gray-800">Ramesh Patil</h3>
+          <p class="text-gray-500 text-sm mb-3">Pune, Maharashtra</p>
+          <span class="inline-block bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1 rounded-full">
+            Sugarcane
+          </span>
+          <button class="w-full bg-green-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-700 mt-4">
+            Connect
+          </button>
+        </div>
+
+        <div class="bg-white p-5 rounded-lg shadow-lg text-center transition-all hover:shadow-xl">
+          <img src="/images/default-avatar" alt="Farmer" class="w-24 h-24 rounded-full mx-auto mb-3 border-2 border-gray-200 object-cover">
+          <h3 class="text-lg font-semibold text-gray-800">Sita Devi</h3>
+          <p class="text-gray-500 text-sm mb-3">Ludhiana, Punjab</p>
+          <span class="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-1 rounded-full">
+            Wheat
+          </span>
+          <button class="w-full bg-green-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-700 mt-4">
+            Connect
+          </button>
+        </div>
+
+        <div class="bg-white p-5 rounded-lg shadow-lg text-center transition-all hover:shadow-xl">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRODtU4xnfGz6qXyurq_HPZA3VIfpvtnYffGA&s" alt="Farmer" class="w-24 h-24 rounded-full mx-auto mb-3 border-2 border-gray-200 object-cover">
+          <h3 class="text-lg font-semibold text-gray-800">Arjun Reddy</h3>
+          <p class="text-gray-500 text-sm mb-3">Mysuru, Karnataka</p>
+          <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-1 rounded-full">
+            Rice
+          </span>
+          <button class="w-full bg-green-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-700 mt-4">
+            Connect
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-gray-800 text-white py-8" style="margin-top: 30px;">
+          <div class="container mx-auto px-4">
+              <div style="margin-left: 200px;" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div>
+                      <h3 class="text-xl font-semibold mb-4">AgroCli</h3>
+                      <p class="text-gray-400">Manage Your Farm with AgroCli</p>
+                  </div>
+                  <div style="margin-left: 50px;">
+                      <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                      <nav class="flex flex-col space-y-2">
+                          <a href="#" class="text-gray-400 hover:text-white">About Us</a>
+                          <a href="#" class="text-gray-400 hover:text-white">Contact</a>
+                          <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+                          <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                      </nav>
+                  </div>
+                  <div>
+                      <h4 style="margin-left: 30px;" class="text-lg font-semibold mb-4">Follow Us</h4>
+                      <div class="flex space-x-4">
+                          <a href="#" class="text-gray-400 hover:text-white">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                              </svg>
+                          </a>
+                          <a href="#" class="text-gray-400 hover:text-white">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                              </svg>
+                          </a>
+                          <a href="#" class="text-gray-400 hover:text-white">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                              </svg>
+                          </a>
+                          <a href="#" aria-label="LinkedIn"><i class="text-gray-400 h-6 w-6 hover:text-white fa-brands fa-linkedin-in"></i></a>
+                      </div>
+                  </div>
+              </div>
+              <div class="mt-8 text-center text-gray-400">
+                  <p>&copy; 2025 AgroCli. All rights reserved BY Manish & Ganesh.</p>
+              </div>
+          </div>
+      </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchForm = document.getElementById('farmer-search-form');
+      const resultsContainer = document.getElementById('farmer-results-container');
+      const resultsPlaceholder = document.getElementById('results-placeholder');
+      let crop = "Farm";
+
+      // Hide the mockups (they are just for design)
+      // In a real app, you'd clear the container
+      resultsContainer.innerHTML = ''; 
+      resultsContainer.appendChild(resultsPlaceholder);
+
+      searchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // 1. Get filter values
+        const state = document.getElementById('filter-state').value;
+        const district = document.getElementById('filter-district').value;
+        const farmType = document.getElementById('filter-farm-type').value;
+        crop = farmType;
+
+        // 2. Show loading state
+        resultsContainer.innerHTML = '<p class="col-span-full text-center text-gray-500">Searching for farmers...</p>';
+
+        // 3. Create query parameters
+        const params = new URLSearchParams();
+        if (state) params.append('state', state);
+        if (district) params.append('district', district);
+        if (farmType) params.append('farmType', farmType);
+
+        try {
+          // 4. Call your Spring Boot API
+          // You will need to create this API endpoint
+          const response = await fetch(`/users/search?${params.toString()}`, {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+              // Add auth tokens if needed
+            }
+          });
+
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+
+          const farmers = await response.json();
+
+          // 5. Display results
+          displayFarmerResults(farmers);
+
+        } catch (error) {
+          console.error('Search failed:', error);
+          resultsContainer.innerHTML = '<p class="col-span-full text-center text-red-500">Could not fetch results. Please try again.</p>';
+        }
+      });
+
+      function displayFarmerResults(farmers) {
+        resultsContainer.innerHTML = ''; // Clear loading message
+
+        if (farmers.length === 0) {
+          resultsContainer.innerHTML = '<p class="col-span-full text-center text-gray-500">No farmers found matching your criteria.</p>';
+          return;
+        }
+
+        farmers.forEach(farmer => {
+          // You can get the avatar and tag color dynamically
+          const farmerCard = `
+            <div class="bg-white p-5 rounded-lg shadow-lg text-center transition-all hover:shadow-xl">
+              <img src="${farmer.avatarUrl || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq77Huab5LQlIg2whhmGSr1ovLUZAVaS59HQ&s'}" alt="${farmer.name}" class="w-24 h-24 rounded-full mx-auto mb-3 border-2 border-gray-200 object-cover">
+              <h3 class="text-lg font-semibold text-gray-800">${farmer.name}</h3>
+              <p class="text-gray-500 text-sm mb-3">${farmer.email}, ${farmer.phone}</p>
+              <span class="inline-block bg-green-100 text-green-800 text-xs font-medium px-2.5 py-1 rounded-full">
+                ${crop}
+              </span>
+              <button class="w-full bg-green-600 text-white px-4 py-2 rounded-md shadow-sm hover:bg-green-700 mt-4" data-id="${farmer.id}">
+                Connect
+              </button>
+            </div>
+          `;
+          resultsContainer.insertAdjacentHTML('beforeend', farmerCard);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

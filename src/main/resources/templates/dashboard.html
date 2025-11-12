@@ -49,23 +49,24 @@
         <span class="brand">AgroCli</span>
       </a>
 
-      <nav class="main-nav" role="navigation" aria-label="Main navigation" style="margin-left: 50rem;">
+      <nav class="main-nav" role="navigation" aria-label="Main navigation" style="margin-left: 48rem;">
         <a href="/dashboard" class="nav-link ">Dashboard</a>
         <a href="/farm" class="nav-link">Farm</a>
         <a href="/agrocli-bot" class="nav-link">AgroCli Bot</a>
+        <a href="/community-page" class="nav-link">Community</a>
         <a href="/about" class="nav-link">About</a>
         <!-- <a href="#" class="nav-link">My Profile</a> -->
       </nav>
     </div>
 
     <div class="header-right">
-      <div class="icon-btn notifications" aria-live="polite" title="Notifications">
+      <!-- <div class="icon-btn notifications" aria-live="polite" title="Notifications">
         <i class="fa-solid fa-bell"></i>
         <span class="badge">3</span>
-      </div>
+      </div> -->
       <div class="relative">
   <div class="icon-btn profile-toggle" title="My profile" id="profileToggle">
-    <i class="fa-regular fa-circle-user"></i>
+    <i class="fa-regular fa-circle-user" style="height: 20px; width: 20px;"></i>
   </div>
 
   <div
@@ -74,28 +75,28 @@
   >
     <div class="p-4 border-b border-gray-200 text-center">
       <img
-        src="/images/myimg.jpg"
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq77Huab5LQlIg2whhmGSr1ovLUZAVaS59HQ&s"
         alt="User Avatar"
         class="h-16 w-16 rounded-full mx-auto mb-2 object-cover"
       />
       <p class="text-lg font-semibold text-gray-800" id="profileUserName">
-        John Doe
+        loading..
       </p>
       <p class="text-sm text-gray-500" id="profileUserEmail">
-        john.doe@example.com
+        loading..
       </p>
     </div>
 
     <div class="py-2">
       <a
-        href="/my-profile"
+        href="#"
         class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
       >
         <i class="fa-solid fa-user-circle mr-2"></i> View Profile
       </a>
 
       <a
-        href="/settings"
+        href="#"
         class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
       >
         <i class="fa-solid fa-gear mr-2"></i> Settings
@@ -104,7 +105,7 @@
       <div class="border-t border-gray-200 my-2"></div>
 
       <a
-        href="/logout"
+        href="#" id="logoutButton"
         class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50"
       >
         <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout

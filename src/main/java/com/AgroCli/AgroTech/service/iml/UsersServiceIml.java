@@ -1,12 +1,19 @@
 package com.AgroCli.AgroTech.service.iml;
 
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.AgroCli.AgroTech.model.Farms;
 import com.AgroCli.AgroTech.model.Users;
+import com.AgroCli.AgroTech.repository.FarmsRepository;
 import com.AgroCli.AgroTech.repository.UsersRepository;
+import com.AgroCli.AgroTech.service.FarmSpecification;
 import com.AgroCli.AgroTech.service.UsersService;
 
 import lombok.RequiredArgsConstructor;
@@ -15,8 +22,12 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UsersServiceIml implements UsersService {
 
+    @Autowired
     private final UsersRepository usersRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    
+    @Autowired
+    private FarmsRepository farmRepository;
 
     @Override
     public String createUser(Users farmer) {
@@ -80,6 +91,29 @@ public class UsersServiceIml implements UsersService {
     @Override
     public Users findByPhone(String phone) {
         return usersRepository.findByPhone(phone).orElse(null);
+    }
+
+    public List<Users> searchFarmers(String state, String district, String farmType) {
+        
+        // Step 1: Create the dynamic query for Farms
+        Specification<Farms> spec = FarmSpecification.findByCriteria(state, district, farmType);
+        
+        // Step 2: Find all farms that match
+        List<Farms> matchingFarms = farmRepository.findAll(spec);
+        
+        // Step 3: Get the unique IDs of the farmers who own these farms
+        // Assuming your Farm model has a 'farmer_id' or 'user' field.
+        // **Change 'getFarmerId()' to match your Farm model!**
+        Set<Long> farmerIds = matchingFarms.stream()
+                                   .map(farm -> farm.getFarmer().getUser_id())// <-- CRITICAL: Change this to match your Farm model
+                                  .collect(Collectors.toSet());
+
+        if (farmerIds.isEmpty()) {
+            return List.of(); // Return an empty list if no farms matched
+        }
+
+        // Step 4: Find all Users (farmers) with those IDs
+        return usersRepository.findAllById(farmerIds);
     }
     
 }

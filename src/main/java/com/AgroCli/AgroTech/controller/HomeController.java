@@ -41,4 +41,9 @@ public class HomeController {
     public String agrocliBotPage() {
         return "agroCliBot";
     }
+
+    @GetMapping("/community-page")
+    public String communityPage() {
+        return "community";
+    }
 }

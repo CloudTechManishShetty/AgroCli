@@ -67,9 +67,9 @@ public class UsersController {
 
     //logout api
     @PostMapping("/logout")
-    public ResponseEntity<String> logout(HttpServletResponse response, @CookieValue(name = "token", required = false) String token) {
+    public ResponseEntity<String> logout(HttpServletResponse response, @CookieValue(name = "JwToken", required = false) String token) {
         // Clear the token cookie
-        Cookie cookie = new Cookie("token", null);
+        Cookie cookie = new Cookie("jwToken", null);
         cookie.setHttpOnly(true);
         // cookie.setSecure(true); // Use true if your app uses HTTPS
         cookie.setPath("/");
@@ -117,5 +117,44 @@ public class UsersController {
     public ResponseEntity<Users> getUserByEmail(@PathVariable("email") String email) {
         Users user = usersService.findByEmail(email);
         return ResponseEntity.ok(user);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Users>> searchFarmers(
+            @RequestParam(required = false) String state,
+            @RequestParam(required = false) String district,
+            @RequestParam(name = "farmType", required = false) String farmType) {
+        
+        // Call the new service method
+        List<Users> farmers = usersService.searchFarmers(state, district, farmType);
+        
+        return ResponseEntity.ok(farmers);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<Users> getMyProfile(@CookieValue(name = "jwtToken", required = false) String token) {
+        
+        if (token == null || token.isEmpty()) {
+            // No token found, user is not logged in
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        try {
+            // 1. Get the User ID from the token
+            Long userId = jwtUtil.getUserIdFromToken(token);
+            
+            // 2. Use your existing service to fetch the user
+            Users user = usersService.getUser(userId);
+            
+            if (user == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            }
+            
+            return ResponseEntity.ok(user);
+            
+        } catch (Exception e) {
+            // This handles expired or invalid tokens
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
     }
 }

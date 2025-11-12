@@ -1,6 +1,7 @@
 // Wait for the HTML document to be fully loaded before running the script
 document.addEventListener('DOMContentLoaded', () => {
 
+    const profile = document.getElementById('profileDropdown');
     // --- Part 1: Your original code for the notification icon ---
     const notif = document.querySelector('.notifications');
     if (notif) {
@@ -455,8 +456,40 @@ tsParticles.load("tsparticles", {
     detectRetina: true
   });
 
-// Ensure this code runs after the DOM is fully loaded
-document.addEventListener('DOMContentLoaded', () => {
+// --- Add this new function to your script ---
+    async function loadUserProfile() {
+        const userNameElement = document.getElementById('profileUserName');
+        const userEmailElement = document.getElementById('profileUserEmail');
+        try {
+            // 1. Call your Spring Boot /users/me endpoint
+            const response = await fetch('/users/me', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+
+            if (!response.ok) {
+                // This happens if the cookie is expired or invalid
+                userNameElement.textContent = 'Error loading profile';
+                userEmailElement.textContent = 'Please log in again.';
+                return;
+            }
+
+            // 2. Get the User JSON object from the response
+            const user = await response.json();
+
+            // 3. Populate the dropdown with the real data
+            userNameElement.textContent = user.name; 
+            userEmailElement.textContent = user.phone;
+
+        } catch (error) {
+            console.error('Failed to fetch user profile:', error);
+            userNameElement.textContent = 'Could not connect';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
     const profileToggle = document.getElementById('profileToggle');
     const profileDropdown = document.getElementById('profileDropdown');
 
@@ -464,6 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
         profileToggle.addEventListener('click', (event) => {
             event.stopPropagation(); // Prevent the click from immediately bubbling up to the document
             profileDropdown.classList.toggle('hidden'); // Toggle the 'hidden' class
+            loadUserProfile(); // Load user profile data when dropdown is opened
         });
 
         // Close the dropdown if the user clicks anywhere outside of it
@@ -472,22 +506,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 profileDropdown.classList.add('hidden'); // Hide the dropdown
             }
         });
-
-        // --- Example of populating profile data (you would get this from your backend) ---
-        // You would typically fetch user data here. For now, let's use static data.
-        const userNameElement = document.getElementById('profileUserName');
-        const userEmailElement = document.getElementById('profileUserEmail');
-        const userAvatarElement = profileDropdown.querySelector('img'); // Get the img inside the dropdown
-
-        if (userNameElement) {
-            userNameElement.textContent = 'Manish Shetty'; // Replace with actual user name
-        }
-        if (userEmailElement) {
-            userEmailElement.textContent = 'manish.shetty@agrocli.com'; // Replace with actual user email
-        }
-        if (userAvatarElement) {
-            userAvatarElement.src = '/images/myimg.jpg'; // Replace with actual user avatar
-            userAvatarElement.alt = 'Manish Shetty Avatar';
-        }
     }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // ... (your other code for profileToggle, loadUserProfile, etc.) ...
+
+    const logoutButton = document.getElementById('logoutButton');
+
+    if (logoutButton) {
+        logoutButton.addEventListener('click', async (event) => {
+            event.preventDefault(); // Stop the <a> tag from navigating
+
+            try {
+                // 1. Call your Spring Boot logout endpoint
+                const response = await fetch('/users/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (response.ok) {
+                    // 2. SUCCESS: Redirect to the login page
+                    console.log('Logged out successfully.');
+                    window.location.href = '/login.html'; // Or just '/'
+                } else {
+                    // Handle errors if needed
+                    console.error('Logout failed.');
+                }
+
+            } catch (error) {
+                console.error('Error during logout:', error);
+            }
+        });
+    }
+
 });

@@ -14,4 +14,5 @@ public interface UsersService {
     public List<Users> getAllUser();
     public Users findByEmail(String email);
     public Users findByPhone(String phone);
+    public List<Users> searchFarmers(String state, String district, String farmType);
 }
