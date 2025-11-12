@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function fetchAndDisplayAnnouncements() {
     const container = document.getElementById('alerts-container');
     // The full URL to your Spring Boot backend's endpoint
-    const apiUrl = 'http://localhost:8080/announcements';
+    const apiUrl = 'https://agrotech-y6s1.onrender.com/announcements';
 
     try {
         const response = await fetch(apiUrl);
@@ -357,7 +357,7 @@ async function loadChartData() {
 
         // --- 3. CACHE MISS: No data found, fetch from API ---
         console.log("Fetching new chart data from API...");
-        const response = await fetch('http://localhost:8080/api/analysis/crop-suitability');
+        const response = await fetch('https://agrocli-aiservice-python.onrender.com/api/analysis/crop-suitability');
         
         if (!response.ok) {
             const errorText = await response.text();

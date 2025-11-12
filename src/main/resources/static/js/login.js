@@ -5,7 +5,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
     const password = document.getElementById("password").value.trim();
 
     try {
-        const response = await fetch("/users/login", {
+        const response = await fetch("https://agrotech-y6s1.onrender.com/users/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

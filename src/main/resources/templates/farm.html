@@ -174,7 +174,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             
             // --- API and Element References ---
-            const API_BASE_URL = 'http://localhost:8080'; // Replace with your backend URL
+            const API_BASE_URL = 'https://agrotech-y6s1.onrender.com'; // Replace with your backend URL
             const tableBody = document.getElementById('farm-table-body');
             const addFarmBtn = document.querySelector('.add-farm-btn');
             const modal = document.getElementById('addFarmModal');
@@ -201,7 +201,7 @@
                 // console.log('Fetching farms with token:', token);
                 
                 try {
-                    const response = await fetch("http://localhost:8080/farms/by-farmer", {
+                    const response = await fetch("https://agrotech-y6s1.onrender.com/farms/by-farmer", {
                         method: 'GET',
                         headers: {
                             'Authorization': `Bearer ${token}`
