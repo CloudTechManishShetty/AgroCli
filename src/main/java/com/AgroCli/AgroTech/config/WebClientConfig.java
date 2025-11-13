@@ -10,7 +10,7 @@ public class WebClientConfig {
     @Bean
     public WebClient pythonServiceClient() {
         return WebClient.builder()
-                .baseUrl("http://localhost:8000") // The address of your Python service
+                .baseUrl("https://agrocli-aiservice-python.onrender.com") // The address of your Python service
                 .build();
     }
 }
