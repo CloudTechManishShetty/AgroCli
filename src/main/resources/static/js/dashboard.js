@@ -357,7 +357,7 @@ async function loadChartData() {
 
         // --- 3. CACHE MISS: No data found, fetch from API ---
         console.log("Fetching new chart data from API...");
-        const response = await fetch('https://agrocli-aiservice-python.onrender.com/api/analysis/crop-suitability');
+        const response = await fetch('https://agrotech-y6s1.onrender.com/api/analysis/crop-suitability');
         
         if (!response.ok) {
             const errorText = await response.text();

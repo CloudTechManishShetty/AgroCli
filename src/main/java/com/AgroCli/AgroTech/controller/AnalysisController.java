@@ -17,10 +17,6 @@ import com.AgroCli.AgroTech.repository.FarmsRepository;
 import com.AgroCli.AgroTech.repository.UsersRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-
-
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -67,7 +63,6 @@ public class AnalysisController {
                 // 2. Make the call and "block" (wait) for the response
                 String pythonResponse = pythonServiceClient.post()
                         .uri("/generate-chart-data")
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                         .bodyValue(request)
                         .retrieve()
                         .bodyToMono(String.class)
