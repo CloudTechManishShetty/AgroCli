@@ -1,5 +1,8 @@
 package com.AgroCli.AgroTech.service;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -34,6 +37,7 @@ public class ChatbotService {
             PythonChatResponse pythonResponse = pythonServiceClient
                     .post()
                     .uri("/api/chatbot/ask") // This is the endpoint from your main.py
+                    .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                     .bodyValue(pythonRequest)
                     .retrieve()
                     .bodyToMono(PythonChatResponse.class)
