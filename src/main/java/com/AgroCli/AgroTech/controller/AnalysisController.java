@@ -17,11 +17,13 @@ import com.AgroCli.AgroTech.repository.FarmsRepository;
 import com.AgroCli.AgroTech.repository.UsersRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 
 
 @RestController
 @RequestMapping("/api/analysis")
+@CrossOrigin(origins = "https://agrotech-y6s1.onrender.com")
 public class AnalysisController {
 
     private final FarmsRepository farmsRepository;

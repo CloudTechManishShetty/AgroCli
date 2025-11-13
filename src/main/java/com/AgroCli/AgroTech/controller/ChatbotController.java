@@ -2,6 +2,7 @@ package com.AgroCli.AgroTech.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,6 +14,7 @@ import com.AgroCli.AgroTech.service.ChatbotService;
 
 @RestController
 @RequestMapping("/api/chatbot")
+@CrossOrigin(origins = "https://agrotech-y6s1.onrender.com")
 public class ChatbotController {
 
     @Autowired

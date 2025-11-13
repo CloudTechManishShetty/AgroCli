@@ -33,7 +33,7 @@ public class ChatbotService {
             // for a standard Spring MVC (non-reactive) controller.
             PythonChatResponse pythonResponse = pythonServiceClient
                     .post()
-                    .uri("/ask-chat") // This is the endpoint from your main.py
+                    .uri("/api/chatbot/ask") // This is the endpoint from your main.py
                     .bodyValue(pythonRequest)
                     .retrieve()
                     .bodyToMono(PythonChatResponse.class)
